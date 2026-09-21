@@ -1,9 +1,27 @@
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
 const members = [
-  { id: 1, name: 'Hiba', initial: 'H', role: 'Hôte', color: 'purple' },
-  { id: 2, name: 'Sarah', initial: 'S', role: 'Prête', color: 'pink' },
-  { id: 3, name: 'Lina', initial: 'L', role: 'Prête', color: 'blue' },
+  {
+    id: 1,
+    name: 'Hiba',
+    initial: 'H',
+    role: 'Hôte',
+    color: 'purple',
+  },
+  {
+    id: 2,
+    name: 'Sarah',
+    initial: 'S',
+    role: 'Prête',
+    color: 'pink',
+  },
+  {
+    id: 3,
+    name: 'Lina',
+    initial: 'L',
+    role: 'Prête',
+    color: 'blue',
+  },
 ]
 
 function RoomPage() {
@@ -18,13 +36,16 @@ function RoomPage() {
   }
 
   const startSelection = () => {
-    alert('L’écran des préférences sera développé ensuite.')
+    navigate('/preferences')
   }
 
   return (
     <main className="room-page">
       <header className="navbar">
-        <button className="logo logo-button" onClick={() => navigate('/')}>
+        <button
+          className="logo logo-button"
+          onClick={() => navigate('/')}
+        >
           <span className="logo-icon">M</span>
           <span>MovieMatch</span>
         </button>
@@ -35,7 +56,9 @@ function RoomPage() {
       <section className="room-container">
         <div className="room-heading">
           <p className="eyebrow">VOTRE GROUPE</p>
+
           <h1>Movie Night</h1>
+
           <p>
             Invitez votre groupe et démarrez quand tout le monde est prêt.
           </p>
@@ -63,11 +86,15 @@ function RoomPage() {
             <div className="member-list">
               {members.map((member) => (
                 <div className="member" key={member.id}>
-                  <span className={`avatar avatar-${member.color}`}>
+                  <span
+                    className={`avatar avatar-${member.color}`}
+                  >
                     {member.initial}
                   </span>
 
-                  <span className="member-name">{member.name}</span>
+                  <span className="member-name">
+                    {member.name}
+                  </span>
 
                   <span
                     className={
@@ -87,8 +114,8 @@ function RoomPage() {
             <h2>Tout le monde est là ?</h2>
 
             <p>
-              Chaque membre choisira ses genres préférés puis évaluera
-              quelques films.
+              Chaque membre choisira ses genres préférés puis
+              évaluera quelques films.
             </p>
 
             <div className="room-details">
@@ -97,7 +124,10 @@ function RoomPage() {
               <span>Privé</span>
             </div>
 
-            <button className="primary-button" onClick={startSelection}>
+            <button
+              className="primary-button"
+              onClick={startSelection}
+            >
               Commencer la sélection
             </button>
 

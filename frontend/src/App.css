@@ -546,3 +546,241 @@ button {
     min-width: 0;
   }
 }
+/* Preferences page */
+
+.preferences-page {
+  min-height: 100vh;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 80% 35%, rgba(139, 92, 246, 0.12), transparent 30%),
+    var(--background);
+}
+
+.preferences-page::before {
+  display: block;
+  height: 5px;
+  content: '';
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+}
+
+.preferences-container {
+  width: min(1260px, calc(100% - 80px));
+  margin: 0 auto;
+  padding: 45px 0 100px;
+}
+
+.preferences-heading h1 {
+  margin: 0 0 14px;
+  font-size: clamp(38px, 5vw, 58px);
+  letter-spacing: -0.045em;
+}
+
+.preferences-heading > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.genre-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 38px 0 70px;
+}
+
+.genre-chip {
+  padding: 12px 22px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--panel-light);
+  transition:
+    color 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.genre-chip:hover {
+  border-color: var(--purple);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+.genre-selected {
+  border-color: transparent;
+  color: white;
+  background: var(--purple);
+}
+
+.movie-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+
+.movie-section-heading h2 {
+  margin: 0;
+  font-size: 27px;
+}
+
+.movie-section-heading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.preference-card {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 54px;
+  min-height: 410px;
+  padding: 36px;
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  background: var(--panel);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.preference-poster {
+  display: flex;
+  align-items: flex-end;
+  min-height: 338px;
+  padding: 22px;
+  border-radius: 18px;
+  box-shadow: 0 25px 55px rgba(0, 0, 0, 0.32);
+}
+
+.preference-poster div {
+  display: grid;
+  gap: 7px;
+}
+
+.preference-poster strong {
+  font-size: 18px;
+}
+
+.preference-poster span {
+  color: #e2e8f0;
+  font-size: 12px;
+}
+
+.poster-orange {
+  background:
+    linear-gradient(transparent 35%, rgba(7, 9, 16, 0.95)),
+    linear-gradient(135deg, #b45309, #172033);
+}
+
+.poster-blue {
+  background:
+    linear-gradient(transparent 35%, rgba(7, 9, 16, 0.95)),
+    linear-gradient(135deg, #4f46e5, #06b6d4);
+}
+
+.poster-green {
+  background:
+    linear-gradient(transparent 35%, rgba(7, 9, 16, 0.95)),
+    linear-gradient(135deg, #047857, #172033);
+}
+
+.preference-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 650px;
+}
+
+.preference-content h2 {
+  margin: 0 0 12px;
+  font-size: 38px;
+}
+
+.movie-metadata {
+  margin: 0 0 35px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.movie-description {
+  max-width: 610px;
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.opinion-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 55px;
+}
+
+.opinion-buttons button {
+  min-width: 145px;
+}
+
+.progress-track {
+  height: 6px;
+  margin-top: 42px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--panel-light);
+}
+
+.progress-value {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--purple), var(--pink));
+  transition: width 300ms ease;
+}
+
+.privacy-message {
+  margin-top: 15px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .preferences-container {
+    width: calc(100% - 40px);
+  }
+
+  .preference-card {
+    grid-template-columns: 1fr;
+  }
+
+  .preference-poster {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 520px) {
+  .preferences-container {
+    width: calc(100% - 32px);
+  }
+
+  .movie-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .preference-card {
+    gap: 30px;
+    padding: 22px;
+  }
+
+  .preference-poster {
+    min-height: 340px;
+  }
+
+  .opinion-buttons {
+    display: grid;
+    margin-top: 35px;
+  }
+
+  .opinion-buttons button {
+    width: 100%;
+  }
+}
