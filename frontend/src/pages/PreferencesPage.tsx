@@ -74,12 +74,14 @@ function PreferencesPage() {
       opinion,
     })
 
-    if (movieIndex < movies.length - 1) {
-      setMovieIndex((currentIndex) => currentIndex + 1)
+    const isLastMovie = movieIndex === movies.length - 1
+
+    if (isLastMovie) {
+      navigate('/loading')
       return
     }
 
-    alert('Tes préférences ont été enregistrées.')
+    setMovieIndex((currentIndex) => currentIndex + 1)
   }
 
   const progress = ((movieIndex + 1) / movies.length) * 100
@@ -87,7 +89,10 @@ function PreferencesPage() {
   return (
     <main className="preferences-page">
       <header className="navbar">
-        <button className="logo logo-button" onClick={() => navigate('/')}>
+        <button
+          className="logo logo-button"
+          onClick={() => navigate('/')}
+        >
           <span className="logo-icon">M</span>
           <span>MovieMatch</span>
         </button>
@@ -98,7 +103,9 @@ function PreferencesPage() {
       <section className="preferences-container">
         <div className="preferences-heading">
           <p className="eyebrow">PERSONNALISATION</p>
+
           <h1>Qu’est-ce qui te fait vibrer ?</h1>
+
           <p>
             Choisis au moins trois genres. Tu pourras les modifier plus tard.
           </p>
@@ -110,7 +117,9 @@ function PreferencesPage() {
 
             return (
               <button
-                className={`genre-chip ${isSelected ? 'genre-selected' : ''}`}
+                className={`genre-chip ${
+                  isSelected ? 'genre-selected' : ''
+                }`}
                 key={genre}
                 onClick={() => toggleGenre(genre)}
               >
