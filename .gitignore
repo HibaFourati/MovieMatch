@@ -219,3 +219,6 @@ __marimo__/
 
 # Données MovieLens téléchargées localement
 /data/raw/
+
+# Environnement Python local
+/.venv/
