@@ -4,6 +4,7 @@ from pathlib import Path
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
+from mangum import Mangum
 
 from backend.group_recommender import GroupMovieRecommender
 from backend.recommender import MovieRecommender
@@ -110,3 +111,4 @@ def recommend_for_group(
         "recommendation_count": len(recommendation_list),
         "recommendations": recommendation_list,
     }
+handler = Mangum(app, lifespan="off")
