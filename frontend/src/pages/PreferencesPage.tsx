@@ -12,6 +12,17 @@ const genres = [
   'Horreur',
 ]
 
+const genreApiNames: Record<string, string> = {
+  Thriller: 'Thriller',
+  'Science-fiction': 'Sci-Fi',
+  Comédie: 'Comedy',
+  Action: 'Action',
+  Romance: 'Romance',
+  Mystère: 'Mystery',
+  Animation: 'Animation',
+  Horreur: 'Horror',
+}
+
 const movies = [
   {
     id: 1,
@@ -77,9 +88,23 @@ function PreferencesPage() {
     const isLastMovie = movieIndex === movies.length - 1
 
     if (isLastMovie) {
-      navigate('/loading')
-      return
-    }
+  if (selectedGenres.length < 3) {
+    alert('Choisis au moins trois genres.')
+    return
+  }
+
+  const apiGenres = selectedGenres.map(
+    (genre) => genreApiNames[genre],
+  )
+
+  sessionStorage.setItem(
+    'movieMatchUserGenres',
+    JSON.stringify(apiGenres),
+  )
+
+  navigate('/loading')
+  return
+}
 
     setMovieIndex((currentIndex) => currentIndex + 1)
   }

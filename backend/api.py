@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from backend.group_recommender import GroupMovieRecommender
@@ -16,6 +17,19 @@ app = FastAPI(
     title="MovieMatch API",
     description="API de recommandation de films pour les groupes.",
     version="0.2.0",
+)
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+],
+    allow_origin_regex=r"https://.*\.app\.github\.dev",
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 

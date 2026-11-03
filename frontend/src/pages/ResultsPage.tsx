@@ -1,62 +1,86 @@
 import { useNavigate } from 'react-router-dom'
 
-const recommendations = [
-  {
-    id: 1,
-    title: 'Inception',
-    genres: 'Science-fiction · Thriller',
-    score: 92,
-    color: 'blue',
-    explanation:
-      'Vos trois profils aiment les thrillers et les univers complexes.',
-  },
-  {
-    id: 2,
-    title: 'Knives Out',
-    genres: 'Mystère · Comédie',
-    score: 87,
-    color: 'orange',
-    explanation:
-      'Un bon équilibre entre mystère et humour pour le groupe.',
-  },
-  {
-    id: 3,
-    title: 'Interstellar',
-    genres: 'Science-fiction · Drame',
-    score: 83,
-    color: 'green',
-    explanation:
-      'Très proche de vos goûts science-fiction, avec une dimension émotionnelle.',
-  },
-]
+import type { GroupRecommendationResponse } from '../services/movieMatchApi'
 
-const memberScores = [
-  {
-    name: 'Hiba',
-    score: 95,
-    color: 'purple',
-  },
-  {
-    name: 'Sarah',
-    score: 91,
-    color: 'pink',
-  },
-  {
-    name: 'Lina',
-    score: 89,
-    color: 'blue',
-  },
-]
+
+const posterColors = ['blue', 'orange', 'green']
+const memberColors = ['purple', 'pink', 'blue']
+
 
 function ResultsPage() {
   const navigate = useNavigate()
 
+  const savedResponse = sessionStorage.getItem(
+    'movieMatchRecommendations',
+  )
+
+  const response = savedResponse
+    ? (JSON.parse(
+        savedResponse,
+      ) as GroupRecommendationResponse)
+    : null
+
+  const recommendations = response?.recommendations ?? []
+  const bestRecommendation = recommendations[0]
+
+  const memberScores =
+    response?.members.map((memberName, index) => ({
+      name: memberName,
+      score: Number(
+        bestRecommendation?.[`preference_${memberName}`] ?? 0,
+      ),
+      color: memberColors[index % memberColors.length],
+    })) ?? []
+
   const chooseMovie = (movieTitle: string) => {
+    sessionStorage.setItem(
+      'movieMatchSelectedMovie',
+      movieTitle,
+    )
+
     alert(`${movieTitle} a été ajouté au vote final.`)
   }
 
   const startVote = () => {
     navigate('/final-choice')
+  }
+
+  if (!response || recommendations.length === 0) {
+    return (
+      <main className="results-page">
+        <header className="navbar">
+          <button
+            className="logo logo-button"
+            onClick={() => navigate('/')}
+          >
+            <span className="logo-icon">M</span>
+            <span>MovieMatch</span>
+          </button>
+
+          <span className="step">Résultats</span>
+        </header>
+
+        <section className="results-container">
+          <div className="results-heading">
+            <p className="eyebrow">RECOMMANDATIONS</p>
+
+            <h1>Aucun résultat disponible</h1>
+
+            <p>
+              Renseigne les préférences du groupe avant de consulter
+              les résultats.
+            </p>
+
+            <button
+              className="primary-button"
+              onClick={() => navigate('/preferences')}
+            >
+              Choisir mes préférences
+            </button>
+          </div>
+        </section>
+      </main>
+    )
   }
 
   return (
@@ -75,74 +99,96 @@ function ResultsPage() {
 
       <section className="results-container">
         <div className="results-heading">
-          <p className="eyebrow">RECOMMANDATIONS</p>
+          <p className="eyebrow">RECOMMANDATIONS RÉELLES</p>
 
           <h1>Vos meilleurs matchs</h1>
 
           <p>
-            Des films choisis pour satisfaire l’ensemble du groupe.
+            Ces films ont été calculés à partir des préférences du
+            groupe.
           </p>
         </div>
 
         <div className="results-layout">
           <div className="recommendation-list">
-            {recommendations.map((movie, index) => (
-              <article
-                className={`recommendation-card ${
-                  index === 0 ? 'best-recommendation' : ''
-                }`}
-                key={movie.id}
-              >
-                <div
-                  className={`recommendation-poster poster-${movie.color}`}
+            {recommendations.map((movie, index) => {
+              const formattedGenres = movie.genres.replaceAll(
+                '|',
+                ' · ',
+              )
+
+              return (
+                <article
+                  className={`recommendation-card ${
+                    index === 0
+                      ? 'best-recommendation'
+                      : ''
+                  }`}
+                  key={movie.movieId}
                 >
-                  <span className="match-score">
-                    {movie.score} %
-                  </span>
-
-                  <div>
-                    <strong>
-                      {movie.title.toUpperCase()}
-                    </strong>
-
-                    <span>{movie.genres}</span>
-                  </div>
-                </div>
-
-                <div className="recommendation-content">
-                  <h2>Pourquoi ce film ?</h2>
-
-                  <p>{movie.explanation}</p>
-
-                  <button
-                    className={
-                      index === 0
-                        ? 'primary-button'
-                        : 'secondary-button'
-                    }
-                    onClick={() => chooseMovie(movie.title)}
+                  <div
+                    className={`recommendation-poster poster-${
+                      posterColors[index % posterColors.length]
+                    }`}
                   >
-                    {index === 0
-                      ? 'Choisir'
-                      : 'Voir le détail'}
-                  </button>
-                </div>
-              </article>
-            ))}
+                    <span className="match-score">
+                      {movie.group_match_percentage} %
+                    </span>
+
+                    <div>
+                      <strong>
+                        {movie.title.toUpperCase()}
+                      </strong>
+
+                      <span>{formattedGenres}</span>
+                    </div>
+                  </div>
+
+                  <div className="recommendation-content">
+                    <h2>
+                      {index === 0
+                        ? 'Meilleur compromis'
+                        : 'Pourquoi ce film ?'}
+                    </h2>
+
+                    <p>
+                      Compatibilité calculée à partir des genres
+                      préférés des membres. Note moyenne :{' '}
+                      {movie.rating_mean.toFixed(1)}/5 sur{' '}
+                      {movie.rating_count} évaluations.
+                    </p>
+
+                    <button
+                      className={
+                        index === 0
+                          ? 'primary-button'
+                          : 'secondary-button'
+                      }
+                      onClick={() =>
+                        chooseMovie(movie.title)
+                      }
+                    >
+                      {index === 0
+                        ? 'Choisir'
+                        : 'Ajouter au vote'}
+                    </button>
+                  </div>
+                </article>
+              )
+            })}
           </div>
 
           <aside className="compromise-card">
             <h2>Le compromis</h2>
 
             <p>
-              Notre méthode évite qu’un film adoré par deux
-              personnes mais détesté par la troisième arrive
-              en première position.
+              Notre méthode tient compte de la satisfaction moyenne
+              du groupe et de la personne la moins satisfaite.
             </p>
 
             <div className="card-separator" />
 
-            <h3>Compatibilité par membre</h3>
+            <h3>Compatibilité avec le premier film</h3>
 
             <div className="member-score-list">
               {memberScores.map((member) => (
