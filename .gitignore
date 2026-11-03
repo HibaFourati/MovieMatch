@@ -222,3 +222,8 @@ __marimo__/
 
 # Environnement Python local
 /.venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
