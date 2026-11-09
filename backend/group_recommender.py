@@ -11,6 +11,28 @@ class GroupMovieRecommender:
 
     def __init__(self, recommender: MovieRecommender) -> None:
         self.recommender = recommender
+    
+    def explain_movie(
+        self,
+        movie_genres: str,
+        preferred_genres: list[str],
+    ) -> dict:
+        """Explique pourquoi un film correspond aux préférences d'un membre."""
+
+        film_genres = set(movie_genres.split("|"))
+        member_genres = set(preferred_genres)
+
+        matching_genres = sorted(film_genres & member_genres)
+
+        return {
+            "matching_genres": matching_genres,
+            "explanation": (
+                f"Ce film correspond à vos préférences grâce aux genres : "
+                f"{', '.join(matching_genres)}."
+                if matching_genres
+                else "Aucun genre préféré ne correspond directement à ce film."
+            ),
+        }
 
     def recommend(
         self,
@@ -118,7 +140,17 @@ class GroupMovieRecommender:
             results[column_name] = (
                 results[column_name] * 100
             ).round(1)
-
+               # Générer une explication pour chaque membre et chaque film
+        results["member_explanations"] = results.apply(
+            lambda row: {
+                member_name: self.explain_movie(
+                    row["genres"],
+                    preferred_genres,
+                )
+                for member_name, preferred_genres in members.items()
+            },
+            axis=1,
+        )
         selected_columns = [
             "movieId",
             "title",
@@ -127,6 +159,7 @@ class GroupMovieRecommender:
             "rating_count",
             "group_match_percentage",
             *member_columns,
+            "member_explanations",
         ]
 
         return results[selected_columns].reset_index(drop=True)

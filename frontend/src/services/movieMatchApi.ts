@@ -2,7 +2,10 @@ export type MemberPreferences = {
   name: string
   preferred_genres: string[]
 }
-
+export type MemberExplanation = {
+  matching_genres: string[]
+  explanation: string
+}
 export type MovieRecommendation = {
   movieId: number
   title: string
@@ -10,7 +13,8 @@ export type MovieRecommendation = {
   rating_mean: number
   rating_count: number
   group_match_percentage: number
-  [key: string]: string | number
+  member_explanations: Record<string, MemberExplanation>
+  [key: string]: string | number | Record<string, MemberExplanation>
 }
 
 export type GroupRecommendationResponse = {

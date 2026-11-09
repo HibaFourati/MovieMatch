@@ -157,6 +157,35 @@ function ResultsPage() {
                       {movie.rating_mean.toFixed(1)}/5 sur{' '}
                       {movie.rating_count} évaluations.
                     </p>
+                    <div className="movie-explanations">
+  <h3>Pourquoi ce film pour chacun ?</h3>
+
+  {response.members.map((memberName) => {
+    const explanation =
+      movie.member_explanations?.[memberName]
+
+    return (
+      <div
+        className="member-explanation"
+        key={memberName}
+      >
+        <strong>{memberName}</strong>
+
+        <p>
+          {explanation?.explanation ??
+            'Aucune explication disponible.'}
+        </p>
+
+        {(explanation?.matching_genres.length ?? 0) > 0 && (
+          <span>
+            Genres correspondants :{' '}
+            {explanation.matching_genres.join(', ')}
+          </span>
+        )}
+      </div>
+    )
+  })}
+</div>
 
                     <button
                       className={
