@@ -20,6 +20,12 @@ export type GroupRecommendationResponse = {
 }
 
 const getApiBaseUrl = () => {
+  // En production (Azure), la pipeline fournit l'adresse de l'API
+  const configuredUrl = import.meta.env.VITE_API_URL
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/$/, '')
+  }
+
   const { protocol, hostname } = window.location
 
   if (hostname.endsWith('.app.github.dev')) {
