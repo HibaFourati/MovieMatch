@@ -118,3 +118,40 @@ jobs:
           curl --fail --silent --show-error \
             --retry 12 --retry-all-errors --retry-delay 10 \
             --max-time 60 "https://$API_HOST/health"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Build frontend
+        run: |
+          API_HOST=$(az webapp show \
+            --resource-group rg-moviematch-dev \
+            --name app-moviematch-dev-api \
+            --query defaultHostName -o tsv)
+
+          cd frontend
+          VITE_API_URL="https://$API_HOST" npm run build
+
+      - name: Deploy frontend to Azure
+        run: |
+          az storage blob upload-batch \
+            --account-name stmoviematchdevc9ca \
+            --destination '$web' \
+            --source frontend/dist \
+            --overwrite true \
+            --auth-mode login
+
+      - name: Verify deployed frontend
+        run: |
+          FRONTEND_URL=$(az storage account show \
+            --name stmoviematchdevc9ca \
+            --resource-group rg-moviematch-dev \
+            --query primaryEndpoints.web -o tsv)
+
+          curl --fail --silent --show-error "$FRONTEND_URL"
+          echo "MovieMatch URL: $FRONTEND_URL"
