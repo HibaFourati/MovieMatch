@@ -84,3 +84,37 @@ jobs:
 
       - name: Terraform Apply
         run: terraform -chdir=infra apply -input=false tfplan
+      - name: Package backend
+        run: |
+          python - <<'PY'
+          from zipfile import ZipFile, ZIP_DEFLATED
+
+          with ZipFile("/tmp/moviematch-api.zip", "w", ZIP_DEFLATED) as archive:
+              archive.write("backend/requirements.txt", "requirements.txt")
+
+              for filename in ("__init__.py", "api.py", "group_recommender.py", "recommender.py"):
+                  archive.write(f"backend/{filename}")
+
+              for filename in ("movies.csv", "ratings.csv"):
+                  archive.write(f"data/raw/{filename}")
+          PY
+
+      - name: Deploy backend to Azure
+        run: |
+          az webapp deploy \
+            --resource-group rg-moviematch-dev \
+            --name app-moviematch-dev-api \
+            --src-path /tmp/moviematch-api.zip \
+            --type zip \
+            --track-status false
+
+      - name: Verify deployed API
+        run: |
+          API_HOST=$(az webapp show \
+            --resource-group rg-moviematch-dev \
+            --name app-moviematch-dev-api \
+            --query defaultHostName -o tsv)
+
+          curl --fail --silent --show-error \
+            --retry 12 --retry-all-errors --retry-delay 10 \
+            --max-time 60 "https://$API_HOST/health"
