@@ -29,6 +29,8 @@ jobs:
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.13.3"
+          terraform_wrapper: false
+
       - name: Setup Python
         uses: actions/setup-python@v6
         with:
@@ -66,12 +68,16 @@ jobs:
           assert len(result["recommendations"]) == 3
           print("API test passed")
           PY
+
       - name: Azure Login
         uses: azure/login@v2
         with:
           client-id: ${{ secrets.DEVOPS_AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.DEVOPS_AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.DEVOPS_AZURE_SUBSCRIPTION_ID }}
+
+      - name: Terraform Format Check
+        run: terraform -chdir=infra fmt -recursive -check
 
       - name: Terraform Init
         run: terraform -chdir=infra init -input=false
@@ -84,6 +90,21 @@ jobs:
 
       - name: Terraform Apply
         run: terraform -chdir=infra apply -input=false tfplan
+
+      - name: Read Terraform Outputs
+        run: |
+          RESOURCE_GROUP=$(terraform -chdir=infra output -raw resource_group)
+          API_NAME=$(terraform -chdir=infra output -raw api_name)
+          API_URL=$(terraform -chdir=infra output -raw api_url)
+          WEB_STORAGE=$(terraform -chdir=infra output -raw web_storage_name)
+          FRONTEND_URL=$(terraform -chdir=infra output -raw web_url)
+
+          echo "RESOURCE_GROUP=$RESOURCE_GROUP" >> "$GITHUB_ENV"
+          echo "API_NAME=$API_NAME" >> "$GITHUB_ENV"
+          echo "API_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "WEB_STORAGE=$WEB_STORAGE" >> "$GITHUB_ENV"
+          echo "FRONTEND_URL=$FRONTEND_URL" >> "$GITHUB_ENV"
+
       - name: Package backend
         run: |
           python - <<'PY'
@@ -102,22 +123,18 @@ jobs:
       - name: Deploy backend to Azure
         run: |
           az webapp deploy \
-            --resource-group rg-moviematch-dev \
-            --name app-moviematch-dev-api \
+            --resource-group "$RESOURCE_GROUP" \
+            --name "$API_NAME" \
             --src-path /tmp/moviematch-api.zip \
             --type zip \
             --track-status false
 
       - name: Verify deployed API
         run: |
-          API_HOST=$(az webapp show \
-            --resource-group rg-moviematch-dev \
-            --name app-moviematch-dev-api \
-            --query defaultHostName -o tsv)
-
           curl --fail --silent --show-error \
             --retry 12 --retry-all-errors --retry-delay 10 \
-            --max-time 60 "https://$API_HOST/health"
+            --max-time 60 "$API_URL/health"
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -128,19 +145,13 @@ jobs:
         run: npm ci
 
       - name: Build frontend
-        run: |
-          API_HOST=$(az webapp show \
-            --resource-group rg-moviematch-dev \
-            --name app-moviematch-dev-api \
-            --query defaultHostName -o tsv)
-
-          cd frontend
-          VITE_API_URL="https://$API_HOST" npm run build
+        working-directory: frontend
+        run: VITE_API_URL="$API_URL" npm run build
 
       - name: Deploy frontend to Azure
         run: |
           az storage blob upload-batch \
-            --account-name stmoviematchdevc9ca \
+            --account-name "$WEB_STORAGE" \
             --destination '$web' \
             --source frontend/dist \
             --overwrite true \
@@ -148,10 +159,5 @@ jobs:
 
       - name: Verify deployed frontend
         run: |
-          FRONTEND_URL=$(az storage account show \
-            --name stmoviematchdevc9ca \
-            --resource-group rg-moviematch-dev \
-            --query primaryEndpoints.web -o tsv)
-
           curl --fail --silent --show-error "$FRONTEND_URL"
           echo "MovieMatch URL: $FRONTEND_URL"

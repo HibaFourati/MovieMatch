@@ -1,4 +1,4 @@
 resource "azurerm_resource_group" "moviematch" {
-  name     = "rg-moviematch-dev"
-  location = "France Central"
+  name     = var.resource_group_name
+  location = var.resource_group_location
 }

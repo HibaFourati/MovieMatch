@@ -1,15 +1,15 @@
 resource "azurerm_service_plan" "api" {
-  name                = "asp-moviematch-dev"
+  name                = var.app_service_plan_name
   resource_group_name = azurerm_resource_group.moviematch.name
-  location            = "Denmark East"
+  location            = var.app_location
   os_type             = "Linux"
   sku_name            = "F1"
 }
 
 resource "azurerm_linux_web_app" "api" {
-  name                = "app-moviematch-dev-api"
+  name                = var.api_name
   resource_group_name = azurerm_resource_group.moviematch.name
-  location            = "Denmark East"
+  location            = var.app_location
   service_plan_id     = azurerm_service_plan.api.id
   https_only          = true
 
@@ -24,11 +24,11 @@ resource "azurerm_linux_web_app" "api" {
     application_stack {
       python_version = "3.14"
     }
-cors {
-  allowed_origins = [
-    trimsuffix(azurerm_storage_account.frontend.primary_web_endpoint, "/")
-  ]
-  support_credentials = false
-}
+    cors {
+      allowed_origins = [
+        trimsuffix(azurerm_storage_account.frontend.primary_web_endpoint, "/")
+      ]
+      support_credentials = false
+    }
   }
 }
