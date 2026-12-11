@@ -43,4 +43,7 @@ jobs:
         run: terraform -chdir=infra validate
 
       - name: Terraform Plan
-        run: terraform -chdir=infra plan -input=false
+        run: terraform -chdir=infra plan -input=false -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform -chdir=infra apply -input=false tfplan
