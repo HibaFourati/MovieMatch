@@ -20,6 +20,12 @@ export type GroupRecommendationResponse = {
 }
 
 const getApiBaseUrl = () => {
+  const configuredUrl = import.meta.env.VITE_API_URL?.trim()
+
+  if (configuredUrl) {
+    return configuredUrl.replace(/\/+$/, '')
+  }
+
   const { protocol, hostname } = window.location
 
   if (hostname.endsWith('.app.github.dev')) {
