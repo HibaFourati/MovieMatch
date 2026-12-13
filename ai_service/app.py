@@ -1,13 +1,12 @@
+import json
 from contextlib import asynccontextmanager
 from pathlib import Path
-import json
 
 import numpy as np
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field, field_validator
 from sentence_transformers import SentenceTransformer
-
 
 BASE_DIR = Path(__file__).resolve().parent
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
@@ -89,10 +88,7 @@ def recommend_group(request: GroupSemanticRequest):
             )
 
         # Transformer uniquement les nouvelles descriptions en embeddings.
-        queries = [
-            f"query: {member.description}"
-            for member in request.members
-        ]
+        queries = [f"query: {member.description}" for member in request.members]
 
         query_embeddings = app.state.model.encode(
             queries,
@@ -109,24 +105,17 @@ def recommend_group(request: GroupSemanticRequest):
         for index, member in enumerate(request.members):
             column_name = f"preference_{member.name}"
 
-            results[column_name] = (
-                movie_embeddings @ query_embeddings[index]
-            )
+            results[column_name] = movie_embeddings @ query_embeddings[index]
 
             member_columns.append(column_name)
 
         # Consensus du groupe : moyenne et membre le moins satisfait.
-        results["average_preference"] = results[
-            member_columns
-        ].mean(axis=1)
+        results["average_preference"] = results[member_columns].mean(axis=1)
 
-        results["minimum_preference"] = results[
-            member_columns
-        ].min(axis=1)
+        results["minimum_preference"] = results[member_columns].min(axis=1)
 
         results["group_preference"] = (
-            results["average_preference"] * 0.70
-            + results["minimum_preference"] * 0.30
+            results["average_preference"] * 0.70 + results["minimum_preference"] * 0.30
         )
 
         # Même formule de qualité et de popularité que le moteur V1.
@@ -137,28 +126,25 @@ def recommend_group(request: GroupSemanticRequest):
         )
 
         results = results[
-            (results["rating_count"] >= request.minimum_ratings)
-            & (results["group_preference"] > 0)
+            (results["rating_count"] >= request.minimum_ratings) & (results["group_preference"] > 0)
         ]
 
-        results = results.sort_values(
-            "group_score",
-            ascending=False,
-        ).head(request.number_of_results).copy()
+        results = (
+            results.sort_values(
+                "group_score",
+                ascending=False,
+            )
+            .head(request.number_of_results)
+            .copy()
+        )
 
-        results["group_match_percentage"] = (
-            results["group_score"] * 100
-        ).round(1)
+        results["group_match_percentage"] = (results["group_score"] * 100).round(1)
 
         for column_name in member_columns:
-            results[column_name] = (
-                results[column_name] * 100
-            ).round(1)
+            results[column_name] = (results[column_name] * 100).round(1)
 
         metadata_columns = [
-            column
-            for column in ("tmdbId", "overview", "poster_path")
-            if column in results.columns
+            column for column in ("tmdbId", "overview", "poster_path") if column in results.columns
         ]
 
         selected_columns = [
@@ -172,9 +158,7 @@ def recommend_group(request: GroupSemanticRequest):
             *metadata_columns,
         ]
 
-        recommendations = json.loads(
-            results[selected_columns].to_json(orient="records")
-        )
+        recommendations = json.loads(results[selected_columns].to_json(orient="records"))
 
         return {
             "members": [member.name for member in request.members],

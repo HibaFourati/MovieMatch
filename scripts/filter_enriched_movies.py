@@ -1,16 +1,11 @@
-
 from pathlib import Path
 
 import pandas as pd
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 INPUT_FILE = PROJECT_ROOT / "data/processed/movies_enriched.csv"
-OUTPUT_FILE = (
-    PROJECT_ROOT
-    / "data/processed/movies_enriched_with_synopsis.csv"
-)
+OUTPUT_FILE = PROJECT_ROOT / "data/processed/movies_enriched_with_synopsis.csv"
 
 
 def main():

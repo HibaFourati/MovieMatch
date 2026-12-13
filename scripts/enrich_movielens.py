@@ -1,8 +1,6 @@
-
 from pathlib import Path
 
 import pandas as pd
-
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
@@ -32,9 +30,7 @@ def main():
         usecols=["movieId", "tmdbId"],
     )
 
-    links["tmdbId"] = pd.to_numeric(
-        links["tmdbId"], errors="coerce"
-    ).astype("Int64")
+    links["tmdbId"] = pd.to_numeric(links["tmdbId"], errors="coerce").astype("Int64")
 
     movie_links = movies.merge(
         links,
@@ -43,9 +39,7 @@ def main():
         validate="one_to_one",
     )
 
-    wanted_ids = set(
-        movie_links["tmdbId"].dropna().astype(int)
-    )
+    wanted_ids = set(movie_links["tmdbId"].dropna().astype(int))
 
     print(f"Films MovieLens : {len(movie_links)}")
     print(f"Identifiants TMDB à rechercher : {len(wanted_ids)}")
@@ -66,9 +60,7 @@ def main():
         ),
         start=1,
     ):
-        chunk["id"] = pd.to_numeric(
-            chunk["id"], errors="coerce"
-        ).astype("Int64")
+        chunk["id"] = pd.to_numeric(chunk["id"], errors="coerce").astype("Int64")
 
         matches = chunk[chunk["id"].isin(wanted_ids)]
 
@@ -94,9 +86,7 @@ def main():
         keep="first",
     )
 
-    tmdb_movies = tmdb_movies.rename(
-        columns={"id": "tmdb_id_join"}
-    )
+    tmdb_movies = tmdb_movies.rename(columns={"id": "tmdb_id_join"})
 
     print("\n3. Fusion des deux datasets...")
 
@@ -111,21 +101,14 @@ def main():
 
     matched_count = (enriched["_merge"] == "both").sum()
 
-    enriched["overview"] = (
-        enriched["overview"].fillna("").astype(str).str.strip()
-    )
+    enriched["overview"] = enriched["overview"].fillna("").astype(str).str.strip()
 
-    enriched["poster_path"] = (
-        enriched["poster_path"].fillna("").astype(str).str.strip()
-    )
+    enriched["poster_path"] = enriched["poster_path"].fillna("").astype(str).str.strip()
 
     synopsis_count = enriched["overview"].ne("").sum()
     poster_count = enriched["poster_path"].ne("").sum()
 
-    both_count = (
-        enriched["overview"].ne("")
-        & enriched["poster_path"].ne("")
-    ).sum()
+    both_count = (enriched["overview"].ne("") & enriched["poster_path"].ne("")).sum()
 
     result = enriched[
         [
@@ -146,30 +129,14 @@ def main():
 
     print("\n========== RÉSULTATS ==========")
     print(f"Films MovieLens : {total}")
-    print(
-        f"Correspondances TMDB : {matched_count} "
-        f"({matched_count / total * 100:.2f} %)"
-    )
-    print(
-        f"Films avec synopsis : {synopsis_count} "
-        f"({synopsis_count / total * 100:.2f} %)"
-    )
-    print(
-        f"Films avec affiche : {poster_count} "
-        f"({poster_count / total * 100:.2f} %)"
-    )
-    print(
-        f"Films avec synopsis ET affiche : {both_count} "
-        f"({both_count / total * 100:.2f} %)"
-    )
+    print(f"Correspondances TMDB : {matched_count} ({matched_count / total * 100:.2f} %)")
+    print(f"Films avec synopsis : {synopsis_count} ({synopsis_count / total * 100:.2f} %)")
+    print(f"Films avec affiche : {poster_count} ({poster_count / total * 100:.2f} %)")
+    print(f"Films avec synopsis ET affiche : {both_count} ({both_count / total * 100:.2f} %)")
     print(f"\nFichier créé : {OUTPUT_FILE}")
 
     print("\nExemples :")
-    print(
-        result[
-            ["movieId", "title", "overview", "poster_path"]
-        ].head(5).to_string(index=False)
-    )
+    print(result[["movieId", "title", "overview", "poster_path"]].head(5).to_string(index=False))
 
 
 if __name__ == "__main__":

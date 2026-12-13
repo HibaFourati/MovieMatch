@@ -1,26 +1,25 @@
-
 import pandas as pd
 import pytest
 
-from backend.recommender import MovieRecommender
 from backend.group_recommender import GroupMovieRecommender
+from backend.recommender import MovieRecommender
 
 
-@pytest.fixture   # prépare automatiquement les données nécessaires aux tests.
+@pytest.fixture  # prépare automatiquement les données nécessaires aux tests.
 def group_recommender(tmp_path):
     """Creates a recommender with a small test dataset."""
 
-    movies = pd.DataFrame({
-        "movieId": [1, 2, 3],
-        "title": ["Action Movie", "Comedy Movie", "Mixed Movie"],
-        "genres": ["Action", "Comedy", "Action|Comedy"],
-    })
+    movies = pd.DataFrame(
+        {
+            "movieId": [1, 2, 3],
+            "title": ["Action Movie", "Comedy Movie", "Mixed Movie"],
+            "genres": ["Action", "Comedy", "Action|Comedy"],
+        }
+    )
 
-    ratings = pd.DataFrame([
-        {"movieId": movie_id, "rating": 4.0}
-        for movie_id in [1, 2, 3]
-        for _ in range(12)
-    ])
+    ratings = pd.DataFrame(
+        [{"movieId": movie_id, "rating": 4.0} for movie_id in [1, 2, 3] for _ in range(12)]
+    )
 
     movies_file = tmp_path / "movies.csv"
     ratings_file = tmp_path / "ratings.csv"
@@ -36,7 +35,7 @@ def group_recommender(tmp_path):
     return GroupMovieRecommender(individual)
 
 
-@pytest.fixture  
+@pytest.fixture
 def valid_members():
     return {
         "Hiba": ["Action"],
@@ -118,10 +117,8 @@ def test_unknown_genres_are_rejected(group_recommender):
         {"minimum_ratings": -1},
         {"minimum_ratings": 1.5},
     ],
-)   # permet de tester plusieurs valeurs invalides avec une seule fonction de test.
-def test_invalid_numeric_parameters_are_rejected(
-    group_recommender, valid_members, kwargs
-):
+)  # permet de tester plusieurs valeurs invalides avec une seule fonction de test.
+def test_invalid_numeric_parameters_are_rejected(group_recommender, valid_members, kwargs):
     with pytest.raises(ValueError):
         group_recommender.recommend(valid_members, **kwargs)
 

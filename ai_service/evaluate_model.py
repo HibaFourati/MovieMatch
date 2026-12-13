@@ -3,12 +3,12 @@ from pathlib import Path
 import pandas as pd
 from sentence_transformers import SentenceTransformer
 
-
 # Chemin du catalogue enrichi MovieMatch
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "processed" / "movies_enriched_with_synopsis.csv"
 
 MODEL_NAME = "intfloat/multilingual-e5-small"
+
 
 def main():
     if not CATALOG.exists():
@@ -31,9 +31,9 @@ def main():
     model = SentenceTransformer(MODEL_NAME, device="cpu")
 
     description = (
-        "Je recherche un film de science-fiction à dimension psychologique" 
-        "dans lequel les personnages explorent des rêves" 
-        "manipulent leur perception de la réalité ou évoluent dans des univers mentaux complexes" 
+        "Je recherche un film de science-fiction à dimension psychologique"
+        "dans lequel les personnages explorent des rêves"
+        "manipulent leur perception de la réalité ou évoluent dans des univers mentaux complexes"
         "J'apprécie les intrigues non linéaires, les réalités imbriquées, les mystères et les retournements de situation. "
     )
 
@@ -42,19 +42,10 @@ def main():
         normalize_embeddings=True,
     )
 
-    movies["genres"] = (
-        movies["genres"]
-        .fillna("")
-        .astype(str)
-        .str.replace("|", ", ", regex=False)
-    )
+    movies["genres"] = movies["genres"].fillna("").astype(str).str.replace("|", ", ", regex=False)
 
     passages = [
-        (
-            f"passage: Title: {row.title}. "
-            f"Genres: {row.genres}. "
-            f"Synopsis: {row.overview}"
-        )
+        (f"passage: Title: {row.title}. Genres: {row.genres}. Synopsis: {row.overview}")
         for row in movies.itertuples(index=False)
     ]
 
@@ -78,11 +69,7 @@ def main():
     ].copy()
 
     # Calculer le rang sur TOUS les films
-    movies["rank"] = (
-        movies["semantic_score"]
-        .rank(ascending=False, method="min")
-        .astype(int)
-    )
+    movies["rank"] = movies["semantic_score"].rank(ascending=False, method="min").astype(int)
 
     targets = movies[
         movies["title"].str.contains(
@@ -95,22 +82,17 @@ def main():
     print("\nCLASSEMENT GLOBAL DES FILMS CIBLES\n")
 
     print(
-        targets.sort_values("rank")[
-            ["title", "genres", "semantic_score", "rank"]
-        ].to_string(index=False)
+        targets.sort_values("rank")[["title", "genres", "semantic_score", "rank"]].to_string(
+            index=False
+        )
     )
 
-    results = movies.sort_values(
-        "semantic_score", ascending=False
-    ).head(10)
+    results = movies.sort_values("semantic_score", ascending=False).head(10)
 
     print("\nTOP 10 DES FILMS LES PLUS PROCHES DE LA DESCRIPTION\n")
 
     for _, movie in results.iterrows():
-        print(
-            f"{movie['title']} : "
-            f"{movie['semantic_score']:.4f}"
-        )
+        print(f"{movie['title']} : {movie['semantic_score']:.4f}")
 
 
 if __name__ == "__main__":

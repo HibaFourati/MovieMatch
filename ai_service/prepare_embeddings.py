@@ -53,10 +53,9 @@ def main():
     count = movies["rating_count"]
     average = movies["rating_mean"]
 
-    movies["weighted_rating"] = (
-        (count / (count + minimum_votes)) * average
-        + (minimum_votes / (count + minimum_votes)) * global_mean
-    )
+    movies["weighted_rating"] = (count / (count + minimum_votes)) * average + (
+        minimum_votes / (count + minimum_votes)
+    ) * global_mean
 
     max_count = movies["rating_count"].max()
 

@@ -1,12 +1,9 @@
-
 import os
 import secrets
-import string
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from threading import RLock, Thread
 from uuid import uuid4
-
 
 ROOM_TTL_SECONDS = int(os.getenv("ROOM_TTL_SECONDS", "3600"))
 CLEANUP_INTERVAL_SECONDS = 30
@@ -50,18 +47,13 @@ class RoomStore:
         name = name.strip()
 
         if not name or len(name) > 40:
-            raise ValueError(
-                "Le nom doit contenir entre 1 et 40 caractères."
-            )
+            raise ValueError("Le nom doit contenir entre 1 et 40 caractères.")
 
         return name
 
     def _generate_code(self):
         for _ in range(100):
-            code = "".join(
-                secrets.choice(CODE_CHARACTERS)
-                for _ in range(6)
-            )
+            code = "".join(secrets.choice(CODE_CHARACTERS) for _ in range(6))
 
             if code not in self.rooms:
                 return code
@@ -84,10 +76,9 @@ class RoomStore:
 
         member = next(
             (
-                item for item in room["members"]
-                if secrets.compare_digest(
-                    item["session_token"], token
-                )
+                item
+                for item in room["members"]
+                if secrets.compare_digest(item["session_token"], token)
             ),
             None,
         )
@@ -119,7 +110,7 @@ class RoomStore:
 
     def create_room(self, host_name):
         host_name = self._validate_name(host_name)
-        
+
         with self.lock:
             self._cleanup_expired()
 
@@ -140,7 +131,7 @@ class RoomStore:
                 "code": code,
                 "name": "Movie Night",
                 "status": "waiting",
-                "created_at": datetime.now(timezone.utc).isoformat(),
+                "created_at": datetime.now(UTC).isoformat(),
                 "last_activity": time.monotonic(),
                 "members": [host],
                 "recommendations": None,
@@ -162,32 +153,29 @@ class RoomStore:
             room = self._get_room(code)
 
             if room["status"] != "waiting":
-                raise ValueError(
-                    "Cette salle n'accepte plus de participants."
-                )
+                raise ValueError("Cette salle n'accepte plus de participants.")
 
             if len(room["members"]) >= MAX_ROOM_MEMBERS:
                 raise ValueError("Cette salle est complète.")
 
             if any(
-                member["name"].casefold() == member_name.casefold()
-                for member in room["members"]
+                member["name"].casefold() == member_name.casefold() for member in room["members"]
             ):
-                raise ValueError(
-                    "Ce pseudonyme est déjà utilisé dans cette salle."
-                )
+                raise ValueError("Ce pseudonyme est déjà utilisé dans cette salle.")
 
             token = secrets.token_urlsafe(32)
 
-            room["members"].append({
-                "id": uuid4().hex,
-                "name": member_name,
-                "session_token": token,
-                "is_host": False,
-                "is_ready": False,
-                "preferred_genres": None,
-                "description": None,
-            })
+            room["members"].append(
+                {
+                    "id": uuid4().hex,
+                    "name": member_name,
+                    "session_token": token,
+                    "is_host": False,
+                    "is_ready": False,
+                    "preferred_genres": None,
+                    "description": None,
+                }
+            )
 
             room["last_activity"] = time.monotonic()
 
@@ -224,10 +212,6 @@ class RoomStore:
 
             return self._public_room(room)
 
-
-
-        
-
     def save_preferences(
         self,
         code,
@@ -238,26 +222,24 @@ class RoomStore:
         if genres is not None and not isinstance(genres, list):
             raise ValueError("Les genres doivent être une liste.")
 
-        clean_genres = list(dict.fromkeys(
-            genre.strip()
-            for genre in (genres or [])
-            if isinstance(genre, str) and genre.strip()
-        ))
+        clean_genres = list(
+            dict.fromkeys(
+                genre.strip()
+                for genre in (genres or [])
+                if isinstance(genre, str) and genre.strip()
+            )
+        )
 
         if description is not None and not isinstance(description, str):
             raise ValueError("La description doit être du texte.")
 
-        clean_description = (
-            description.strip() if description else ""
-        )
+        clean_description = description.strip() if description else ""
 
         if len(clean_description) > 1000:
             raise ValueError("La description ne doit pas dépasser 1000 caractères.")
 
         if not clean_genres and not clean_description:
-            raise ValueError(
-                "Saisis une description ou sélectionne au moins un genre."
-            )
+            raise ValueError("Saisis une description ou sélectionne au moins un genre.")
 
         with self.lock:
             room = self._get_room(code)
@@ -277,31 +259,22 @@ class RoomStore:
 
             return self._public_room(room)
 
-
-
-        
-
     def get_recommendation_members(self, code, member_token):
         with self.lock:
             room = self._get_room(code)
             member = self._get_member(room, member_token)
 
             if not member["is_host"]:
-                raise ValueError(
-                    "Seul l'hôte peut lancer les recommandations."
-                )
+                raise ValueError("Seul l'hôte peut lancer les recommandations.")
 
             if len(room["members"]) < 2:
                 raise ValueError("Il faut au moins deux participants.")
 
             if any(
-                not item.get("preferred_genres")
-                and not item.get("description")
+                not item.get("preferred_genres") and not item.get("description")
                 for item in room["members"]
             ):
-                raise ValueError(
-                    "Tous les membres doivent enregistrer leurs préférences."
-                )
+                raise ValueError("Tous les membres doivent enregistrer leurs préférences.")
 
             room["last_activity"] = time.monotonic()
 
@@ -314,7 +287,6 @@ class RoomStore:
                 for item in room["members"]
             ]
 
-
     def save_recommendations(
         self,
         code,
@@ -326,23 +298,16 @@ class RoomStore:
             member = self._get_member(room, member_token)
 
             if not member["is_host"]:
-                raise ValueError(
-                    "Seul l'hôte peut calculer les recommandations."
-                )
+                raise ValueError("Seul l'hôte peut calculer les recommandations.")
 
             if room["status"] != "collecting_preferences":
-                raise ValueError(
-                    "La sélection des préférences n'est pas en cours."
-                )
+                raise ValueError("La sélection des préférences n'est pas en cours.")
 
             if any(
-                not item.get("preferred_genres")
-                and not item.get("description")
+                not item.get("preferred_genres") and not item.get("description")
                 for item in room["members"]
             ):
-                raise ValueError(
-                    "Tous les membres doivent enregistrer leurs préférences."
-                )
+                raise ValueError("Tous les membres doivent enregistrer leurs préférences.")
 
             room["recommendations"] = recommendations
             room["status"] = "results"
@@ -356,13 +321,10 @@ class RoomStore:
             self._get_member(room, member_token)
 
             if room["status"] != "results":
-                raise ValueError(
-                    "Les recommandations ne sont pas encore disponibles."
-                )
+                raise ValueError("Les recommandations ne sont pas encore disponibles.")
 
             return room["recommendations"]
 
-    
     @staticmethod
     def _build_vote_status(room):
         votes = room.get("votes", {})
@@ -398,17 +360,12 @@ class RoomStore:
             candidates = room["recommendations"]["recommendations"]
 
             selected_movie = next(
-                (
-                    movie for movie in candidates
-                    if int(movie["movieId"]) == movie_id
-                ),
+                (movie for movie in candidates if int(movie["movieId"]) == movie_id),
                 None,
             )
 
             if selected_movie is None:
-                raise ValueError(
-                    "Ce film ne fait pas partie des recommandations."
-                )
+                raise ValueError("Ce film ne fait pas partie des recommandations.")
 
             room.setdefault("votes", {})[member["id"]] = movie_id
             room["status"] = "voting"
@@ -418,16 +375,11 @@ class RoomStore:
                 vote_counts = {}
 
                 for voted_movie_id in room["votes"].values():
-                    vote_counts[voted_movie_id] = (
-                        vote_counts.get(voted_movie_id, 0) + 1
-                    )
+                    vote_counts[voted_movie_id] = vote_counts.get(voted_movie_id, 0) + 1
 
                 # En cas d'égalité, le classement initial du moteur
                 # de recommandation sert de départage.
-                ranking = {
-                    int(movie["movieId"]): index
-                    for index, movie in enumerate(candidates)
-                }
+                ranking = {int(movie["movieId"]): index for index, movie in enumerate(candidates)}
 
                 winner_id = max(
                     vote_counts,
@@ -438,8 +390,7 @@ class RoomStore:
                 )
 
                 winner_movie = next(
-                    movie for movie in candidates
-                    if int(movie["movieId"]) == winner_id
+                    movie for movie in candidates if int(movie["movieId"]) == winner_id
                 )
 
                 room["final_result"] = {
@@ -462,8 +413,6 @@ class RoomStore:
                 raise ValueError("Le vote n'est pas encore disponible.")
 
             return self._build_vote_status(room)
-
-
 
     def close_room(self, code, member_token):
         with self.lock:

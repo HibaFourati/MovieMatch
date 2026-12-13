@@ -238,3 +238,6 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 *.tfplan
+
+# Old local Python environment
+/.venv_old/
