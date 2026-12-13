@@ -1,0 +1,122 @@
+name: MovieMatch CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Python quality and tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r backend/requirements.txt
+          python -m pip install -r requirements-dev.txt
+
+      - name: Ruff lint
+        run: python -m ruff check backend ai_service scripts
+
+      - name: Ruff format check
+        run: python -m ruff format --check backend ai_service scripts
+
+      - name: Download MovieLens dataset
+        run: |
+          mkdir -p data/raw
+          curl -fL https://files.grouplens.org/datasets/movielens/ml-latest-small.zip -o /tmp/movielens.zip
+          unzip -jo /tmp/movielens.zip '*/movies.csv' '*/ratings.csv' -d data/raw
+
+      - name: Run automated tests
+        run: python -m pytest backend/tests -v --tb=short
+
+  frontend:
+    name: React quality and build
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Prettier format check
+        run: npm run format:check
+
+      - name: Build frontend
+        run: npm run build
+
+  infrastructure:
+    name: Terraform quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.13.3"
+          terraform_wrapper: false
+
+      - name: Terraform format check
+        run: terraform -chdir=infra fmt -recursive -check
+
+      - name: Terraform init without remote backend
+        run: terraform -chdir=infra init -backend=false -input=false
+
+      - name: Terraform validate
+        run: terraform -chdir=infra validate
+
+  ai_service:
+    name: AI semantic service tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install CPU PyTorch
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+      - name: Install AI dependencies
+        run: |
+          python -m pip install -r ai_service/requirements.txt
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run semantic API tests
+        run: python -m pytest ai_service/tests -v --tb=short

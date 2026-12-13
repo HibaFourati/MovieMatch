@@ -1,0 +1,960 @@
+[
+  {
+    "split": "development",
+    "scenario": "Psychological science fiction",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      74458,
+      79132,
+      109487
+    ],
+    "hits": [
+      79132
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Inception (2010)",
+      "Usual Suspects, The (1995)",
+      "Fight Club (1999)",
+      "Pulp Fiction (1994)",
+      "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",
+      "Shawshank Redemption, The (1994)",
+      "Silence of the Lambs, The (1991)",
+      "Matrix, The (1999)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Psychological science fiction",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      74458,
+      79132,
+      109487
+    ],
+    "hits": [
+      79132,
+      109487
+    ],
+    "recall_at_10": 0.6666666666666666,
+    "top_10": [
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Inception (2010)",
+      "Prestige, The (2006)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Beauty and the Beast (1991)",
+      "Interstellar (2014)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Usual Suspects, The (1995)",
+      "Twelve Monkeys (a.k.a. 12 Monkeys) (1995)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Psychological science fiction",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      74458,
+      79132,
+      109487
+    ],
+    "hits": [
+      79132,
+      109487
+    ],
+    "recall_at_10": 0.6666666666666666,
+    "top_10": [
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Inception (2010)",
+      "Prestige, The (2006)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Interstellar (2014)",
+      "Beauty and the Beast (1991)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Secrets & Lies (1996)",
+      "Dazed and Confused (1993)",
+      "Inconvenient Truth, An (2006)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Psychological science fiction",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      74458,
+      79132,
+      109487
+    ],
+    "hits": [
+      79132,
+      109487
+    ],
+    "recall_at_10": 0.6666666666666666,
+    "top_10": [
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Sky Captain and the World of Tomorrow (2004)",
+      "Prestige, The (2006)",
+      "Inception (2010)",
+      "Ultraviolet (2006)",
+      "2012 (2009)",
+      "Reality Bites (1994)",
+      "Inconvenient Truth, An (2006)",
+      "Interstellar (2014)",
+      "Seven (a.k.a. Se7en) (1995)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Romantic comedy",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      597,
+      2671,
+      6942
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "American Beauty (1999)",
+      "Princess Bride, The (1987)",
+      "Shawshank Redemption, The (1994)",
+      "Fight Club (1999)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Forrest Gump (1994)",
+      "Life Is Beautiful (La Vita è bella) (1997)",
+      "Four Weddings and a Funeral (1994)",
+      "Pulp Fiction (1994)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Romantic comedy",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      597,
+      2671,
+      6942
+    ],
+    "hits": [
+      6942
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "Four Weddings and a Funeral (1994)",
+      "Love Actually (2003)",
+      "Shakespeare in Love (1998)",
+      "Life Is Beautiful (La Vita è bella) (1997)",
+      "American Beauty (1999)",
+      "Princess Bride, The (1987)",
+      "True Romance (1993)",
+      "Amores Perros (Love's a Bitch) (2000)",
+      "In the Mood For Love (Fa yeung nin wa) (2000)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Romantic comedy",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      597,
+      2671,
+      6942
+    ],
+    "hits": [
+      6942
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Four Weddings and a Funeral (1994)",
+      "Love Actually (2003)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "In the Mood For Love (Fa yeung nin wa) (2000)",
+      "Amores Perros (Love's a Bitch) (2000)",
+      "Happiness (1998)",
+      "Shakespeare in Love (1998)",
+      "Notebook, The (2004)",
+      "Some Kind of Wonderful (1987)",
+      "Closer (2004)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Romantic comedy",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      597,
+      2671,
+      6942
+    ],
+    "hits": [
+      6942
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Four Weddings and a Funeral (1994)",
+      "Love Actually (2003)",
+      "Some Kind of Wonderful (1987)",
+      "In the Mood For Love (Fa yeung nin wa) (2000)",
+      "Amores Perros (Love's a Bitch) (2000)",
+      "Holiday, The (2006)",
+      "Closer (2004)",
+      "Happiness (1998)",
+      "Notebook, The (2004)",
+      "Enchanted (2007)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Horror and suspense",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      2762
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Fight Club (1999)",
+      "Usual Suspects, The (1995)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Shawshank Redemption, The (1994)",
+      "Silence of the Lambs, The (1991)",
+      "One Flew Over the Cuckoo's Nest (1975)",
+      "Twelve Monkeys (a.k.a. 12 Monkeys) (1995)",
+      "Inception (2010)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Spirited Away (Sen to Chihiro no kamikakushi) (2001)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Horror and suspense",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      2762
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Fight Club (1999)",
+      "Usual Suspects, The (1995)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Prestige, The (2006)",
+      "One Flew Over the Cuckoo's Nest (1975)",
+      "Spirited Away (Sen to Chihiro no kamikakushi) (2001)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Fear and Loathing in Las Vegas (1998)",
+      "Girl, Interrupted (1999)",
+      "Phenomenon (1996)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Horror and suspense",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      2762
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Fight Club (1999)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Usual Suspects, The (1995)",
+      "Girl, Interrupted (1999)",
+      "Phenomenon (1996)",
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Fear and Loathing in Las Vegas (1998)",
+      "Prestige, The (2006)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Spirited Away (Sen to Chihiro no kamikakushi) (2001)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Horror and suspense",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      2762
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Ultraviolet (2006)",
+      "Girl, Interrupted (1999)",
+      "Phenomenon (1996)",
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Thirteen Ghosts (a.k.a. Thir13en Ghosts) (2001)",
+      "Fight Club (1999)",
+      "Descent, The (2005)",
+      "Frighteners, The (1996)",
+      "Fear and Loathing in Las Vegas (1998)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Action and adventure",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      1198,
+      3578,
+      122882
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Fight Club (1999)",
+      "Usual Suspects, The (1995)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "Lord of the Rings: The Two Towers, The (2002)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Lord of the Rings: The Return of the King, The (2003)",
+      "Lord of the Rings: The Fellowship of the Ring, The (2001)",
+      "Shawshank Redemption, The (1994)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Action and adventure",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      1198,
+      3578,
+      122882
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Usual Suspects, The (1995)",
+      "Fight Club (1999)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Prestige, The (2006)",
+      "Master and Commander: The Far Side of the World (2003)",
+      "Fear and Loathing in Las Vegas (1998)",
+      "Harry Potter and the Deathly Hallows: Part 2 (2011)",
+      "Great Escape, The (1963)",
+      "Serenity (2005)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Action and adventure",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      1198,
+      3578,
+      122882
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Master and Commander: The Far Side of the World (2003)",
+      "Magnificent Seven, The (1960)",
+      "Fear and Loathing in Las Vegas (1998)",
+      "Harry Potter and the Deathly Hallows: Part 2 (2011)",
+      "Great Escape, The (1963)",
+      "Prestige, The (2006)",
+      "Serenity (2005)",
+      "Hobbit: An Unexpected Journey, The (2012)",
+      "Usual Suspects, The (1995)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Action and adventure",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      1198,
+      3578,
+      122882
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Ultraviolet (2006)",
+      "Master and Commander: The Far Side of the World (2003)",
+      "Magnificent Seven, The (1960)",
+      "13th Warrior, The (1999)",
+      "Harry Potter and the Deathly Hallows: Part 2 (2011)",
+      "Fear and Loathing in Las Vegas (1998)",
+      "Descent, The (2005)",
+      "Legend (1985)",
+      "Hobbit: An Unexpected Journey, The (2012)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Divergent preferences",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      367,
+      1197,
+      2406
+    ],
+    "hits": [
+      1197
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Fight Club (1999)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Pulp Fiction (1994)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "Forrest Gump (1994)",
+      "Shawshank Redemption, The (1994)",
+      "Princess Bride, The (1987)",
+      "Star Wars: Episode VI - Return of the Jedi (1983)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Silence of the Lambs, The (1991)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Divergent preferences",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      367,
+      1197,
+      2406
+    ],
+    "hits": [
+      1197
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "Fight Club (1999)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "It's a Wonderful Life (1946)",
+      "Prestige, The (2006)",
+      "Life Is Beautiful (La Vita è bella) (1997)",
+      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+      "Princess Bride, The (1987)",
+      "Much Ado About Nothing (1993)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Divergent preferences",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      367,
+      1197,
+      2406
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "It's a Wonderful Life (1946)",
+      "Much Ado About Nothing (1993)",
+      "Enchanted (2007)",
+      "Some Kind of Wonderful (1987)",
+      "Prestige, The (2006)",
+      "Fight Club (1999)",
+      "Life Is Beautiful (La Vita è bella) (1997)",
+      "Science of Sleep, The (La science des rêves) (2006)"
+    ]
+  },
+  {
+    "split": "development",
+    "scenario": "Divergent preferences",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      367,
+      1197,
+      2406
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Some Kind of Wonderful (1987)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Enchanted (2007)",
+      "Much Ado About Nothing (1993)",
+      "Magnificent Seven, The (1960)",
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "Legend (1985)",
+      "It's a Wonderful Life (1946)",
+      "History of the World: Part I (1981)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Animated family movies",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      1,
+      3114,
+      4886
+    ],
+    "hits": [
+      1
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Pulp Fiction (1994)",
+      "Fight Club (1999)",
+      "Incredibles, The (2004)",
+      "Toy Story (1995)",
+      "Beauty and the Beast (1991)",
+      "Princess Bride, The (1987)",
+      "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "Star Wars: Episode VI - Return of the Jedi (1983)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Animated family movies",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      1,
+      3114,
+      4886
+    ],
+    "hits": [
+      4886
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Incredibles, The (2004)",
+      "Beauty and the Beast (1991)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Jungle Book, The (1967)",
+      "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+      "Lilo & Stitch (2002)",
+      "Fantasia (1940)",
+      "Dazed and Confused (1993)",
+      "Monsters, Inc. (2001)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Animated family movies",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      1,
+      3114,
+      4886
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Incredibles, The (2004)",
+      "Beauty and the Beast (1991)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Lilo & Stitch (2002)",
+      "Jungle Book, The (1967)",
+      "Magnificent Seven, The (1960)",
+      "Enchanted (2007)",
+      "Fantasia (1940)",
+      "Secret of NIMH, The (1982)",
+      "Dazed and Confused (1993)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Animated family movies",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      1,
+      3114,
+      4886
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Incredibles, The (2004)",
+      "Lilo & Stitch (2002)",
+      "Magnificent Seven, The (1960)",
+      "Flirting With Disaster (1996)",
+      "Secret of NIMH, The (1982)",
+      "Enchanted (2007)",
+      "Homeward Bound: The Incredible Journey (1993)",
+      "Beauty and the Beast (1991)",
+      "Jungle Book, The (1967)",
+      "Adventures of Baron Munchausen, The (1988)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Crime and mafia",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      858,
+      1213,
+      1221
+    ],
+    "hits": [
+      858
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Fight Club (1999)",
+      "Pulp Fiction (1994)",
+      "Shawshank Redemption, The (1994)",
+      "Usual Suspects, The (1995)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Silence of the Lambs, The (1991)",
+      "Godfather, The (1972)",
+      "Departed, The (2006)",
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Star Wars: Episode IV - A New Hope (1977)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Crime and mafia",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      858,
+      1213,
+      1221
+    ],
+    "hits": [
+      858
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Fight Club (1999)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Departed, The (2006)",
+      "Usual Suspects, The (1995)",
+      "Crimes and Misdemeanors (1989)",
+      "Pulp Fiction (1994)",
+      "One Flew Over the Cuckoo's Nest (1975)",
+      "Lock, Stock & Two Smoking Barrels (1998)",
+      "Godfather, The (1972)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Crime and mafia",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      858,
+      1213,
+      1221
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Crimes and Misdemeanors (1989)",
+      "Fight Club (1999)",
+      "History of Violence, A (2005)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Departed, The (2006)",
+      "Analyze This (1999)",
+      "Traffic (2000)",
+      "Boondock Saints, The (2000)",
+      "Lock, Stock & Two Smoking Barrels (1998)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Crime and mafia",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      858,
+      1213,
+      1221
+    ],
+    "hits": [],
+    "recall_at_10": 0.0,
+    "top_10": [
+      "Good, the Bad and the Ugly, The (Buono, il brutto, il cattivo, Il) (1966)",
+      "Crimes and Misdemeanors (1989)",
+      "History of Violence, A (2005)",
+      "Analyze This (1999)",
+      "Substitute, The (1996)",
+      "Hostage (2005)",
+      "Misérables, Les (1998)",
+      "RocknRolla (2008)",
+      "Fight Club (1999)",
+      "Professional, The (Le professionnel) (1981)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Virtual reality",
+    "configuration": "A",
+    "weights": [
+      0.75,
+      0.15,
+      0.1
+    ],
+    "eligible_targets": [
+      2571,
+      6365,
+      6934
+    ],
+    "hits": [
+      2571
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Matrix, The (1999)",
+      "Star Wars: Episode IV - A New Hope (1977)",
+      "Usual Suspects, The (1995)",
+      "Silence of the Lambs, The (1991)",
+      "Twelve Monkeys (a.k.a. 12 Monkeys) (1995)",
+      "Seven (a.k.a. Se7en) (1995)",
+      "Star Wars: Episode V - The Empire Strikes Back (1980)",
+      "Fight Club (1999)",
+      "WALL·E (2008)",
+      "Inception (2010)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Virtual reality",
+    "configuration": "B",
+    "weights": [
+      0.9,
+      0.07,
+      0.03
+    ],
+    "eligible_targets": [
+      2571,
+      6365,
+      6934
+    ],
+    "hits": [
+      2571,
+      6365
+    ],
+    "recall_at_10": 0.6666666666666666,
+    "top_10": [
+      "Matrix Reloaded, The (2003)",
+      "Virtuosity (1995)",
+      "Matrix, The (1999)",
+      "The Imitation Game (2014)",
+      "A.I. Artificial Intelligence (2001)",
+      "WALL·E (2008)",
+      "eXistenZ (1999)",
+      "Usual Suspects, The (1995)",
+      "Twelve Monkeys (a.k.a. 12 Monkeys) (1995)",
+      "Interstellar (2014)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Virtual reality",
+    "configuration": "C",
+    "weights": [
+      0.95,
+      0.04,
+      0.01
+    ],
+    "eligible_targets": [
+      2571,
+      6365,
+      6934
+    ],
+    "hits": [
+      6365
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Virtuosity (1995)",
+      "Matrix Reloaded, The (2003)",
+      "eXistenZ (1999)",
+      "A.I. Artificial Intelligence (2001)",
+      "The Imitation Game (2014)",
+      "2012 (2009)",
+      "Ex Machina (2015)",
+      "Tron (1982)",
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "WALL·E (2008)"
+    ]
+  },
+  {
+    "split": "validation",
+    "scenario": "Virtual reality",
+    "configuration": "D",
+    "weights": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "eligible_targets": [
+      2571,
+      6365,
+      6934
+    ],
+    "hits": [
+      6365
+    ],
+    "recall_at_10": 0.3333333333333333,
+    "top_10": [
+      "Virtuosity (1995)",
+      "Matrix Reloaded, The (2003)",
+      "2012 (2009)",
+      "A.I. Artificial Intelligence (2001)",
+      "Ultraviolet (2006)",
+      "eXistenZ (1999)",
+      "Tron (1982)",
+      "Science of Sleep, The (La science des rêves) (2006)",
+      "Ex Machina (2015)",
+      "Inconvenient Truth, An (2006)"
+    ]
+  }
+]
