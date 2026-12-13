@@ -118,11 +118,11 @@ def recommend_group(request: GroupSemanticRequest):
             results["average_preference"] * 0.70 + results["minimum_preference"] * 0.30
         )
 
-        # Même formule de qualité et de popularité que le moteur V1.
+        # Ranking weights selected through experimental evaluation.
         results["group_score"] = (
-            results["group_preference"] * 0.75
-            + results["quality"] * 0.15
-            + results["popularity"] * 0.10
+            results["group_preference"] * 0.90
+            + results["quality"] * 0.07
+            + results["popularity"] * 0.03
         )
 
         results = results[

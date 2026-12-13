@@ -1,98 +1,166 @@
+import json
 from pathlib import Path
+from statistics import mean
+from time import perf_counter
 
+import httpx
 import pandas as pd
-from sentence_transformers import SentenceTransformer
 
-# Chemin du catalogue enrichi MovieMatch
+API_URL = "http://127.0.0.1:8001"
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "data" / "processed" / "movies_enriched_with_synopsis.csv"
+OUTPUT = ROOT / "ai_service" / "evaluation_results.json"
 
-MODEL_NAME = "intfloat/multilingual-e5-small"
+SCENARIOS = [
+    {
+        "name": "Psychological science fiction",
+        "descriptions": [
+            "Un film de science-fiction sur les reves et la perception de la realite.",
+            "Une intrigue complexe avec des realites imbriquees et des mysteres.",
+        ],
+        "expected": ["Inception (2010)", "Interstellar (2014)", "Shutter Island (2010)"],
+    },
+    {
+        "name": "Romantic comedy",
+        "descriptions": [
+            "Une histoire romantique drole avec une fin heureuse.",
+            "Une comedie romantique legere sur les relations amoureuses.",
+        ],
+        "expected": ["Notting Hill (1999)", "Pretty Woman (1990)", "Love Actually (2003)"],
+    },
+    {
+        "name": "Horror and suspense",
+        "descriptions": [
+            "Un film terrifiant avec des phenomenes surnaturels.",
+            "Une ambiance angoissante avec du suspense et des esprits.",
+        ],
+        "expected": ["The Conjuring (2013)", "Insidious (2010)", "The Sixth Sense (1999)"],
+    },
+    {
+        "name": "Action and adventure",
+        "descriptions": [
+            "Une aventure spectaculaire avec des combats et des poursuites.",
+            "Un voyage dangereux avec des heros courageux et beaucoup d'action.",
+        ],
+        "expected": [
+            "Raiders of the Lost Ark (1981)",
+            "Mad Max: Fury Road (2015)",
+            "Gladiator (2000)",
+        ],
+    },
+    {
+        "name": "Divergent preferences",
+        "descriptions": [
+            "Une histoire d'amour emouvante.",
+            "Un film avec de l'action et une grande aventure.",
+            "Une histoire fantastique avec de l'humour.",
+        ],
+        "expected": [
+            "The Princess Bride (1987)",
+            "The Mask (1994)",
+            "Romancing the Stone (1984)",
+        ],
+    },
+]
+
+
+EXPECTED_IDS = {
+    "Psychological science fiction": [79132, 109487, 74458],
+    "Romantic comedy": [2671, 597, 6942],
+    "Horror and suspense": [103688, 85788, 2762],
+    "Action and adventure": [1198, 122882, 3578],
+    "Divergent preferences": [1197, 367, 2406],
+}
+
+
+def evaluate(client, scenario):
+    members = [
+        {"name": f"Member{i + 1}", "description": description}
+        for i, description in enumerate(scenario["descriptions"])
+    ]
+
+    payload = {
+        "members": members,
+        "number_of_results": 10,
+        "minimum_ratings": 10,
+    }
+
+    start = perf_counter()
+    response = client.post("/recommendations/group", json=payload)
+    elapsed = perf_counter() - start
+    response.raise_for_status()
+
+    recommendations = response.json()["recommendations"]
+
+    catalog = pd.read_csv(ROOT / "ai_service" / "artifacts" / "movie_catalog.csv")
+    eligible_ids = set(
+        catalog.loc[catalog["rating_count"] >= payload["minimum_ratings"], "movieId"]
+    )
+
+    expected = set(EXPECTED_IDS[scenario["name"]])
+    eligible = expected & eligible_ids
+    returned = {movie["movieId"] for movie in recommendations}
+    hits = eligible & returned
+
+    if not eligible:
+        raise ValueError("No eligible reference movies.")
+
+    ranks = {
+        movie["title"]: rank
+        for rank, movie in enumerate(recommendations, start=1)
+        if movie["movieId"] in eligible
+    }
+
+    result = {
+        "scenario": scenario["name"],
+        "expected_movies": scenario["expected"],
+        "eligible_expected_ids": sorted(eligible),
+        "excluded_expected_ids": sorted(expected - eligible),
+        "recall_at_10": round(len(hits) / len(eligible), 4),
+        "expected_movie_ranks_in_top_10": ranks,
+        "response_time_seconds": round(elapsed, 4),
+        "mean_group_score": round(
+            mean(movie["group_match_percentage"] for movie in recommendations), 2
+        ),
+        "mean_least_satisfied_member_score": round(
+            mean(
+                min(movie[f"preference_{member['name']}"] for member in members)
+                for movie in recommendations
+            ),
+            2,
+        ),
+        "recommendations": recommendations,
+    }
+
+    print(f"\n--- {scenario['name']} ---")
+    print(f"Recall@10: {result['recall_at_10']:.2%}")
+    print(f"Response time: {elapsed:.3f} s")
+    print(f"Mean group score: {result['mean_group_score']}")
+    print(f"Mean minimum score: {result['mean_least_satisfied_member_score']}")
+    print(f"Expected movie ranks: {ranks}")
+
+    for rank, movie in enumerate(recommendations, start=1):
+        print(f"{rank}. {movie['title']}")
+
+    return result
 
 
 def main():
-    if not CATALOG.exists():
-        raise FileNotFoundError(f"Catalogue introuvable : {CATALOG}")
+    with httpx.Client(base_url=API_URL, timeout=180) as client:
+        health = client.get("/health")
+        health.raise_for_status()
+        print("AI service:", health.json())
 
-    movies = pd.read_csv(
-        CATALOG,
-        usecols=["title", "genres", "overview"],
+        results = [evaluate(client, scenario) for scenario in SCENARIOS]
+
+    OUTPUT.write_text(
+        json.dumps(results, indent=2, ensure_ascii=False),
+        encoding="utf-8",
     )
 
-    movies["overview"] = movies["overview"].fillna("").astype(str).str.strip()
-    movies = movies[movies["overview"] != ""].copy()
-
-    if movies.empty:
-        raise ValueError("Aucun synopsis disponible dans le catalogue.")
-
-    print(f"Films utilisés pour le test : {len(movies)}")
-    print(f"Chargement du modèle : {MODEL_NAME}")
-
-    model = SentenceTransformer(MODEL_NAME, device="cpu")
-
-    description = (
-        "Je recherche un film de science-fiction à dimension psychologique"
-        "dans lequel les personnages explorent des rêves"
-        "manipulent leur perception de la réalité ou évoluent dans des univers mentaux complexes"
-        "J'apprécie les intrigues non linéaires, les réalités imbriquées, les mystères et les retournements de situation. "
-    )
-
-    query_embedding = model.encode(
-        [f"query: {description}"],
-        normalize_embeddings=True,
-    )
-
-    movies["genres"] = movies["genres"].fillna("").astype(str).str.replace("|", ", ", regex=False)
-
-    passages = [
-        (f"passage: Title: {row.title}. Genres: {row.genres}. Synopsis: {row.overview}")
-        for row in movies.itertuples(index=False)
-    ]
-
-    movie_embeddings = model.encode(
-        passages,
-        batch_size=16,
-        show_progress_bar=True,
-        normalize_embeddings=True,
-    )
-
-    # Les vecteurs étant normalisés, le produit scalaire
-    # correspond à la similarité cosinus.
-    scores = query_embedding @ movie_embeddings.T
-    movies["semantic_score"] = scores[0]
-    targets = movies[
-        movies["title"].str.contains(
-            r"Inception|Interstellar|Shutter Island",
-            case=False,
-            na=False,
-        )
-    ].copy()
-
-    # Calculer le rang sur TOUS les films
-    movies["rank"] = movies["semantic_score"].rank(ascending=False, method="min").astype(int)
-
-    targets = movies[
-        movies["title"].str.contains(
-            r"Inception|Interstellar|Shutter Island",
-            case=False,
-            na=False,
-        )
-    ].copy()
-
-    print("\nCLASSEMENT GLOBAL DES FILMS CIBLES\n")
-
-    print(
-        targets.sort_values("rank")[["title", "genres", "semantic_score", "rank"]].to_string(
-            index=False
-        )
-    )
-
-    results = movies.sort_values("semantic_score", ascending=False).head(10)
-
-    print("\nTOP 10 DES FILMS LES PLUS PROCHES DE LA DESCRIPTION\n")
-
-    for _, movie in results.iterrows():
-        print(f"{movie['title']} : {movie['semantic_score']:.4f}")
+    print("\n--- GLOBAL SUMMARY ---")
+    print(f"Mean Recall@10: {mean(r['recall_at_10'] for r in results):.2%}")
+    print(f"Mean response time: {mean(r['response_time_seconds'] for r in results):.3f} s")
+    print(f"Results saved to: {OUTPUT}")
 
 
 if __name__ == "__main__":
