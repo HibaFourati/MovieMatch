@@ -22,7 +22,7 @@ resource "azurerm_linux_web_app" "api" {
     app_command_line = "python -m uvicorn backend.api:app --host 0.0.0.0 --port 8000"
 
     application_stack {
-      python_version = "3.14"
+      python_version = "3.12"
     }
     cors {
       allowed_origins = [
