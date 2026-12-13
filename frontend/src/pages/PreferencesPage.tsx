@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -55,15 +54,11 @@ const genreApiNames: Record<string, string> = {
   Western: 'Western',
 }
 
-
-
 function PreferencesPage() {
   const navigate = useNavigate()
 
   const [session] = useState<StoredRoomSession | null>(() => {
-    const savedSession = sessionStorage.getItem(
-      'movieMatchRoomSession',
-    )
+    const savedSession = sessionStorage.getItem('movieMatchRoomSession')
 
     if (!savedSession) return null
 
@@ -107,9 +102,7 @@ function PreferencesPage() {
     setErrorMessage('')
 
     try {
-      const apiGenres = selectedGenres
-        .map((genre) => genreApiNames[genre])
-        .filter(Boolean)
+      const apiGenres = selectedGenres.map((genre) => genreApiNames[genre]).filter(Boolean)
 
       const response = await saveRoomPreferences(
         session.roomCode,
@@ -119,16 +112,13 @@ function PreferencesPage() {
       )
 
       setAllReady(
-        response.members.length >= 2 &&
-          response.members.every((member) => member.is_ready),
+        response.members.length >= 2 && response.members.every((member) => member.is_ready),
       )
 
       setSubmitted(true)
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible d’enregistrer tes préférences.',
+        error instanceof Error ? error.message : 'Impossible d’enregistrer tes préférences.',
       )
     } finally {
       setSaving(false)
@@ -142,22 +132,14 @@ function PreferencesPage() {
     setErrorMessage('')
 
     try {
-      const response = await generateRoomRecommendations(
-        session.roomCode,
-        session.memberToken,
-      )
+      const response = await generateRoomRecommendations(session.roomCode, session.memberToken)
 
-      sessionStorage.setItem(
-        'movieMatchRecommendations',
-        JSON.stringify(response),
-      )
+      sessionStorage.setItem('movieMatchRecommendations', JSON.stringify(response))
 
       navigate('/results')
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible de calculer les recommandations.',
+        error instanceof Error ? error.message : 'Impossible de calculer les recommandations.',
       )
     } finally {
       setGenerating(false)
@@ -172,10 +154,7 @@ function PreferencesPage() {
 
     const refreshRoom = async () => {
       try {
-        const response: RoomInfo = await getRoom(
-          session.roomCode,
-          session.memberToken,
-        )
+        const response: RoomInfo = await getRoom(session.roomCode, session.memberToken)
 
         if (cancelled) return
 
@@ -187,25 +166,19 @@ function PreferencesPage() {
 
           if (cancelled) return
 
-          sessionStorage.setItem(
-            'movieMatchRecommendations',
-            JSON.stringify(recommendations),
-          )
+          sessionStorage.setItem('movieMatchRecommendations', JSON.stringify(recommendations))
 
           navigate('/results')
           return
         }
 
         setAllReady(
-          response.members.length >= 2 &&
-            response.members.every((member) => member.is_ready),
+          response.members.length >= 2 && response.members.every((member) => member.is_ready),
         )
       } catch (error) {
         if (!cancelled) {
           setErrorMessage(
-            error instanceof Error
-              ? error.message
-              : 'Impossible de vérifier la salle.',
+            error instanceof Error ? error.message : 'Impossible de vérifier la salle.',
           )
         }
       }
@@ -229,10 +202,7 @@ function PreferencesPage() {
         <section className="preferences-container">
           <h1>Session introuvable</h1>
           <p>Rejoins une room avant de sélectionner tes préférences.</p>
-          <button
-            className="primary-button"
-            onClick={() => navigate('/')}
-          >
+          <button className="primary-button" onClick={() => navigate('/')}>
             Retour à l'accueil
           </button>
         </section>
@@ -244,10 +214,7 @@ function PreferencesPage() {
     return (
       <main className="preferences-page">
         <header className="navbar">
-          <button
-            className="logo logo-button"
-            onClick={() => navigate('/')}
-          >
+          <button className="logo logo-button" onClick={() => navigate('/')}>
             <span className="logo-icon">M</span>
             <span>MovieMatch</span>
           </button>
@@ -259,11 +226,7 @@ function PreferencesPage() {
           <div className="preferences-heading">
             <p className="eyebrow">ROOM {session.roomCode}</p>
 
-            <h1>
-              {allReady
-                ? 'Tout le monde est prêt !'
-                : 'Tes préférences sont enregistrées !'}
-            </h1>
+            <h1>{allReady ? 'Tout le monde est prêt !' : 'Tes préférences sont enregistrées !'}</h1>
 
             <p>
               {allReady
@@ -277,16 +240,12 @@ function PreferencesPage() {
                 onClick={handleGenerateRecommendations}
                 disabled={generating}
               >
-                {generating
-                  ? 'Calcul des recommandations…'
-                  : 'Trouver notre film'}
+                {generating ? 'Calcul des recommandations…' : 'Trouver notre film'}
               </button>
             )}
 
             {allReady && !session.isHost && (
-              <p className="analysis-status">
-                L'hôte prépare les recommandations…
-              </p>
+              <p className="analysis-status">L'hôte prépare les recommandations…</p>
             )}
           </div>
 
@@ -294,20 +253,13 @@ function PreferencesPage() {
             <div className="preference-content">
               <h2>{session.memberName}</h2>
 
-              <p className="movie-description">
-                Tes préférences ont bien été enregistrées.
-              </p>
+              <p className="movie-description">Tes préférences ont bien été enregistrées.</p>
 
-              {description.trim() && (
-                <p>{description}</p>
-              )}
+              {description.trim() && <p>{description}</p>}
 
               <div className="genre-list">
                 {selectedGenres.map((genre) => (
-                  <span
-                    className="genre-chip genre-selected"
-                    key={genre}
-                  >
+                  <span className="genre-chip genre-selected" key={genre}>
                     {genre}
                   </span>
                 ))}
@@ -334,10 +286,7 @@ function PreferencesPage() {
   return (
     <main className="preferences-page">
       <header className="navbar">
-        <button
-          className="logo logo-button"
-          onClick={() => navigate('/')}
-        >
+        <button className="logo logo-button" onClick={() => navigate('/')}>
           <span className="logo-icon">M</span>
           <span>MovieMatch</span>
         </button>
@@ -347,22 +296,17 @@ function PreferencesPage() {
 
       <section className="preferences-container">
         <div className="preferences-heading">
-          <p className="eyebrow">
-            PERSONNALISATION · ROOM {session.roomCode}
-          </p>
+          <p className="eyebrow">PERSONNALISATION · ROOM {session.roomCode}</p>
 
           <h1>Quel film aimerais-tu regarder ?</h1>
 
           <p>
-            Décris librement le type de film que tu recherches.
-            Notre intelligence artificielle analysera tes envies
-            pour trouver les meilleurs films pour le groupe.
+            Décris librement le type de film que tu recherches. Notre intelligence artificielle
+            analysera tes envies pour trouver les meilleurs films pour le groupe.
           </p>
         </div>
 
-        <label htmlFor="movie-description">
-          Décris tes préférences cinématographiques
-        </label>
+        <label htmlFor="movie-description">Décris tes préférences cinématographiques</label>
 
         <textarea
           id="movie-description"
@@ -378,13 +322,9 @@ function PreferencesPage() {
           }}
         />
 
-        <p className="analysis-status">
-          {description.length}/1000 caractères
-        </p>
+        <p className="analysis-status">{description.length}/1000 caractères</p>
 
-        <p className="analysis-status">
-          Genres supplémentaires (facultatif)
-        </p>
+        <p className="analysis-status">Genres supplémentaires (facultatif)</p>
 
         <div className="genre-list">
           {genres.map((genre) => {
@@ -392,9 +332,7 @@ function PreferencesPage() {
 
             return (
               <button
-                className={`genre-chip ${
-                  isSelected ? 'genre-selected' : ''
-                }`}
+                className={`genre-chip ${isSelected ? 'genre-selected' : ''}`}
                 key={genre}
                 disabled={saving}
                 onClick={() => toggleGenre(genre)}
@@ -415,26 +353,18 @@ function PreferencesPage() {
         <button
           className="primary-button"
           onClick={handleSavePreferences}
-          disabled={
-            saving ||
-            (!description.trim() && selectedGenres.length === 0)
-          }
+          disabled={saving || (!description.trim() && selectedGenres.length === 0)}
         >
-          {saving
-            ? 'Enregistrement…'
-            : 'Enregistrer mes préférences'}
+          {saving ? 'Enregistrement…' : 'Enregistrer mes préférences'}
         </button>
 
         <p className="privacy-message">
-          Tes préférences seront utilisées uniquement pour
-          calculer les recommandations de cette room.
+          Tes préférences seront utilisées uniquement pour calculer les recommandations de cette
+          room.
         </p>
       </section>
     </main>
   )
-
-
-
 }
 
 export default PreferencesPage

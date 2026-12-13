@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -13,8 +12,6 @@ import {
   type StoredRoomSession,
   type GroupRecommendationResponse,
 } from '../services/movieMatchApi'
-
-
 
 const memberColors = ['purple', 'pink', 'blue', 'green']
 
@@ -33,35 +30,30 @@ function readStored<T>(key: string): T | null {
 function FinalChoicePage() {
   const navigate = useNavigate()
 
-  const [session] = useState<StoredRoomSession | null>(
-    () => readStored<StoredRoomSession>('movieMatchRoomSession'),
+  const [session] = useState<StoredRoomSession | null>(() =>
+    readStored<StoredRoomSession>('movieMatchRoomSession'),
   )
 
   const [room, setRoom] = useState<RoomInfo | null>(null)
   const [voteStatus, setVoteStatus] = useState<RoomVoteStatus | null>(null)
   const [finalResult, setFinalResult] = useState<RoomFinalResult | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [errorMessage, setErrorMessage] = useState('')
+  const [loading, setLoading] = useState(Boolean(session))
+  const [errorMessage, setErrorMessage] = useState(
+    session ? '' : 'Session introuvable. Rejoins une nouvelle room.',
+  )
 
   const [recommendationCount] = useState(() => {
-    const saved = readStored<GroupRecommendationResponse>(
-      'movieMatchRecommendations',
-    )
+    const saved = readStored<GroupRecommendationResponse>('movieMatchRecommendations')
 
     return saved?.recommendation_count ?? 0
   })
 
   // Récupérer le véritable résultat partagé depuis FastAPI.
   useEffect(() => {
-    if (!session) {
-      setLoading(false)
-      setErrorMessage('Session introuvable. Rejoins une nouvelle room.')
-      return
-    }
+    if (!session) return
 
     let cancelled = false
     let finished = false
-    let intervalId: number | undefined
 
     const refreshResult = async () => {
       if (finished) return
@@ -81,10 +73,7 @@ function FinalChoicePage() {
         if (voteResponse.result) {
           setFinalResult(voteResponse.result)
 
-          sessionStorage.setItem(
-            'movieMatchFinalResult',
-            JSON.stringify(voteResponse.result),
-          )
+          sessionStorage.setItem('movieMatchFinalResult', JSON.stringify(voteResponse.result))
 
           finished = true
 
@@ -95,9 +84,7 @@ function FinalChoicePage() {
       } catch (error) {
         if (!cancelled) {
           setErrorMessage(
-            error instanceof Error
-              ? error.message
-              : 'Impossible de récupérer le résultat final.',
+            error instanceof Error ? error.message : 'Impossible de récupérer le résultat final.',
           )
         }
       } finally {
@@ -109,7 +96,7 @@ function FinalChoicePage() {
 
     void refreshResult()
 
-    intervalId = window.setInterval(() => {
+    const intervalId = window.setInterval(() => {
       void refreshResult()
     }, 3000)
 
@@ -127,11 +114,7 @@ function FinalChoicePage() {
       try {
         await closeRoom(session.roomCode, session.memberToken)
       } catch (error) {
-        setErrorMessage(
-          error instanceof Error
-            ? error.message
-            : 'Impossible de fermer la salle.',
-        )
+        setErrorMessage(error instanceof Error ? error.message : 'Impossible de fermer la salle.')
         return
       }
     }
@@ -161,10 +144,7 @@ function FinalChoicePage() {
           <h1>Résultat indisponible</h1>
           <p>{errorMessage || 'Impossible de retrouver cette session.'}</p>
 
-          <button
-            className="primary-button"
-            onClick={() => navigate('/')}
-          >
+          <button className="primary-button" onClick={() => navigate('/')}>
             Retour à l'accueil
           </button>
         </section>
@@ -176,10 +156,7 @@ function FinalChoicePage() {
     return (
       <main className="final-page">
         <header className="navbar">
-          <button
-            className="logo logo-button"
-            onClick={() => navigate('/')}
-          >
+          <button className="logo logo-button" onClick={() => navigate('/')}>
             <span className="logo-icon">M</span>
             <span>MovieMatch</span>
           </button>
@@ -190,9 +167,8 @@ function FinalChoicePage() {
             <p className="eyebrow">VOTE DU GROUPE</p>
             <h1>Le vote est en cours…</h1>
             <p>
-              {voteStatus?.votes_received ?? 0} /{' '}
-              {voteStatus?.member_count ?? room.member_count} participants
-              ont voté.
+              {voteStatus?.votes_received ?? 0} / {voteStatus?.member_count ?? room.member_count}{' '}
+              participants ont voté.
             </p>
           </div>
 
@@ -202,10 +178,7 @@ function FinalChoicePage() {
             </p>
           )}
 
-          <button
-            className="secondary-button"
-            onClick={() => navigate('/results')}
-          >
+          <button className="secondary-button" onClick={() => navigate('/results')}>
             Retour aux recommandations
           </button>
         </section>
@@ -225,10 +198,7 @@ function FinalChoicePage() {
   return (
     <main className="final-page">
       <header className="navbar">
-        <button
-          className="logo logo-button"
-          onClick={() => navigate('/')}
-        >
+        <button className="logo logo-button" onClick={() => navigate('/')}>
           <span className="logo-icon">M</span>
           <span>MovieMatch</span>
         </button>
@@ -242,33 +212,31 @@ function FinalChoicePage() {
 
           <h1>C’est un match !</h1>
 
-          <p>
-            Votre groupe a choisi son film par vote collectif.
-          </p>
+          <p>Votre groupe a choisi son film par vote collectif.</p>
         </div>
 
         <div className="final-layout">
           <section className="chosen-movie-card">
             <div
-                className="chosen-poster poster-blue"
-                style={
-                  posterUrl
-                    ? {
-                        backgroundImage: `linear-gradient(to top, rgba(5,7,14,0.96), rgba(5,7,14,0.05) 75%), url("${posterUrl}")`,
-                        backgroundSize: 'cover',
-                        backgroundPosition: 'center',
-                      }
-                    : undefined
-                }
-              >
-                <div>
-                  <strong>{displayTitle.toUpperCase()}</strong>
-                  <span>
-                    {year ? `${year} · ` : ''}
-                    {formattedGenres}
-                  </span>
-                </div>
+              className="chosen-poster poster-blue"
+              style={
+                posterUrl
+                  ? {
+                      backgroundImage: `linear-gradient(to top, rgba(5,7,14,0.96), rgba(5,7,14,0.05) 75%), url("${posterUrl}")`,
+                      backgroundSize: 'cover',
+                      backgroundPosition: 'center',
+                    }
+                  : undefined
+              }
+            >
+              <div>
+                <strong>{displayTitle.toUpperCase()}</strong>
+                <span>
+                  {year ? `${year} · ` : ''}
+                  {formattedGenres}
+                </span>
               </div>
+            </div>
 
             <div className="chosen-movie-content">
               <h2>{displayTitle}</h2>
@@ -278,24 +246,18 @@ function FinalChoicePage() {
               </p>
 
               <p className="chosen-description">
-                {movie.overview?.trim() ||
-                  'Synopsis non disponible pour ce film.'}
+                {movie.overview?.trim() || 'Synopsis non disponible pour ce film.'}
               </p>
 
               {hasValidScore && (
                 <>
-                  <p className="card-label">
-                    SCORE DU MOTEUR DE RECOMMANDATION
-                  </p>
+                  <p className="card-label">SCORE DU MOTEUR DE RECOMMANDATION</p>
 
-                  <p className="chosen-score">
-                    {score.toFixed(1)} / 100
-                  </p>
+                  <p className="chosen-score">{score.toFixed(1)} / 100</p>
 
                   <p className="final-note">
-                    Ce score sert à classer les recommandations.
-                    Il ne représente pas une probabilité que le groupe
-                    apprécie le film.
+                    Ce score sert à classer les recommandations. Il ne représente pas une
+                    probabilité que le groupe apprécie le film.
                   </p>
                 </>
               )}
@@ -343,10 +305,7 @@ function FinalChoicePage() {
               <span>voix pour le film gagnant</span>
             </div>
 
-            <button
-              className="secondary-button"
-              onClick={startNewEvening}
-            >
+            <button className="secondary-button" onClick={startNewEvening}>
               Nouvelle soirée
             </button>
           </aside>
@@ -358,9 +317,7 @@ function FinalChoicePage() {
           </p>
         )}
 
-        <p className="final-note">
-          Merci d'avoir choisi votre film avec MovieMatch !
-        </p>
+        <p className="final-note">Merci d'avoir choisi votre film avec MovieMatch !</p>
       </section>
     </main>
   )

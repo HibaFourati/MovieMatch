@@ -1,4 +1,3 @@
-
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -9,18 +8,13 @@ import {
   type StoredRoomSession,
 } from '../services/movieMatchApi'
 
-function saveRoomSession(
-  response: RoomSessionResponse,
-  memberName: string,
-  isHost: boolean,
-) {
+function saveRoomSession(response: RoomSessionResponse, memberName: string, isHost: boolean) {
   const member = response.room.members.find(
-    (item) =>
-      item.name.toLowerCase() === memberName.trim().toLowerCase(),
+    (item) => item.name.toLowerCase() === memberName.trim().toLowerCase(),
   )
 
   if (!member) {
-    throw new Error("Impossible de retrouver le participant dans la salle.")
+    throw new Error('Impossible de retrouver le participant dans la salle.')
   }
 
   const session: StoredRoomSession = {
@@ -31,10 +25,7 @@ function saveRoomSession(
     isHost,
   }
 
-  sessionStorage.setItem(
-    'movieMatchRoomSession',
-    JSON.stringify(session),
-  )
+  sessionStorage.setItem('movieMatchRoomSession', JSON.stringify(session))
 }
 
 function HomePage() {
@@ -63,11 +54,7 @@ function HomePage() {
 
       navigate(`/room?code=${encodeURIComponent(response.room.code)}`)
     } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible de créer la room.',
-      )
+      setErrorMessage(error instanceof Error ? error.message : 'Impossible de créer la room.')
     } finally {
       setLoading(false)
     }
@@ -97,11 +84,7 @@ function HomePage() {
 
       navigate(`/room?code=${encodeURIComponent(response.room.code)}`)
     } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible de rejoindre la room.',
-      )
+      setErrorMessage(error instanceof Error ? error.message : 'Impossible de rejoindre la room.')
     } finally {
       setLoading(false)
     }
@@ -129,9 +112,8 @@ function HomePage() {
           </h1>
 
           <p className="description">
-            Fini les longues minutes à chercher. Créez une room,
-            combinez vos goûts et trouvez le film qui met tout
-            votre groupe d’accord.
+            Fini les longues minutes à chercher. Créez une room, combinez vos goûts et trouvez le
+            film qui met tout votre groupe d’accord.
           </p>
 
           <div className="join-form">
@@ -168,11 +150,7 @@ function HomePage() {
               aria-label="Code de la room"
               disabled={loading}
               onChange={(event) => {
-                setRoomCode(
-                  event.target.value
-                    .toUpperCase()
-                    .replace(/[^A-Z0-9]/g, ''),
-                )
+                setRoomCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))
                 setErrorMessage('')
               }}
             />
@@ -215,9 +193,7 @@ function HomePage() {
             </div>
           </article>
 
-          <p className="showcase-text">
-            Des goûts différents. Un seul match.
-          </p>
+          <p className="showcase-text">Des goûts différents. Un seul match.</p>
         </div>
       </section>
     </main>

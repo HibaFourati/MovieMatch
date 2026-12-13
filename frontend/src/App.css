@@ -28,8 +28,7 @@ button {
   color: var(--white);
   background:
     radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.18), transparent 25%),
-    radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.14), transparent 25%),
-    var(--background);
+    radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.14), transparent 25%), var(--background);
 }
 
 .home::before {
@@ -228,17 +227,16 @@ button {
 .movie-card-blue {
   top: 10px;
   left: 40px;
-  background-image: url("https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg");
+  background-image: url('https://image.tmdb.org/t/p/w500/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
 }
 
-
 .movie-card-orange {
   top: 100px;
   right: 5px;
-  background-image: url("https://image.tmdb.org/t/p/w500/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg");
+  background-image: url('https://image.tmdb.org/t/p/w500/oU7Oq2kFAAlGqbU4VoAE36g4hoI.jpg');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -247,7 +245,7 @@ button {
 .movie-card-green {
   top: 355px;
   left: 95px;
-  background-image: url("https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg");
+  background-image: url('https://image.tmdb.org/t/p/w500/6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -323,8 +321,7 @@ button {
   min-height: 100vh;
   color: var(--white);
   background:
-    radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 28%),
-    var(--background);
+    radial-gradient(circle at 85% 15%, rgba(139, 92, 246, 0.14), transparent 28%), var(--background);
 }
 
 .room-page::before {
@@ -373,13 +370,7 @@ button {
   padding: 38px;
   border: 1px solid var(--border);
   border-radius: 26px;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.025),
-      transparent
-    ),
-    var(--panel);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent), var(--panel);
   box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
 }
 
@@ -562,8 +553,7 @@ button {
   min-height: 100vh;
   color: var(--white);
   background:
-    radial-gradient(circle at 80% 35%, rgba(139, 92, 246, 0.12), transparent 30%),
-    var(--background);
+    radial-gradient(circle at 80% 35%, rgba(139, 92, 246, 0.12), transparent 30%), var(--background);
 }
 
 .preferences-page::before {
@@ -837,8 +827,7 @@ button {
   color: var(--white);
   background:
     radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.22), transparent 28%),
-    radial-gradient(circle at 65% 55%, rgba(236, 72, 153, 0.14), transparent 25%),
-    var(--background);
+    radial-gradient(circle at 65% 55%, rgba(236, 72, 153, 0.14), transparent 25%), var(--background);
 }
 
 .loading-page::before {
@@ -881,11 +870,7 @@ button {
   border-radius: 50%;
   background:
     radial-gradient(circle, var(--panel) 58%, transparent 60%),
-    conic-gradient(
-      var(--purple) 0deg,
-      var(--pink) 313deg,
-      var(--panel-light) 313deg
-    );
+    conic-gradient(var(--purple) 0deg, var(--pink) 313deg, var(--panel-light) 313deg);
   box-shadow: 0 0 70px rgba(139, 92, 246, 0.22);
   animation: loader-pulse 1.4s ease-in-out infinite;
 }
@@ -952,8 +937,7 @@ button {
   min-height: 100vh;
   color: var(--white);
   background:
-    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.11), transparent 30%),
-    var(--background);
+    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.11), transparent 30%), var(--background);
 }
 
 .results-page::before {
@@ -1206,8 +1190,7 @@ button {
   min-height: 100vh;
   color: var(--white);
   background:
-    radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.14), transparent 28%),
-    var(--background);
+    radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.14), transparent 28%), var(--background);
 }
 
 .final-page::before {
@@ -1412,14 +1395,12 @@ button {
   }
 }
 
-
 .recommendation-overview {
   margin: 14px 0 20px;
   color: var(--muted);
   font-size: 14px;
   line-height: 1.7;
 }
-
 
 /* Explainable recommendations */
 

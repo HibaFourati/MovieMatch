@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 
@@ -23,27 +22,19 @@ function RoomPage() {
 
   useEffect(() => {
     let cancelled = false
-    let intervalId: number | undefined
 
     const loadRoom = async () => {
       try {
-        const savedSession = sessionStorage.getItem(
-          'movieMatchRoomSession',
-        )
+        const savedSession = sessionStorage.getItem('movieMatchRoomSession')
 
         if (!savedSession || !roomCode) {
           navigate('/')
           return
         }
 
-        const parsedSession = JSON.parse(
-          savedSession,
-        ) as StoredRoomSession
+        const parsedSession = JSON.parse(savedSession) as StoredRoomSession
 
-        if (
-          parsedSession.roomCode !== roomCode ||
-          !parsedSession.memberToken
-        ) {
+        if (parsedSession.roomCode !== roomCode || !parsedSession.memberToken) {
           navigate('/')
           return
         }
@@ -52,10 +43,7 @@ function RoomPage() {
           setSession(parsedSession)
         }
 
-        const response = await getRoom(
-          roomCode,
-          parsedSession.memberToken,
-        )
+        const response = await getRoom(roomCode, parsedSession.memberToken)
 
         if (cancelled) return
 
@@ -68,9 +56,7 @@ function RoomPage() {
       } catch (error) {
         if (!cancelled) {
           setErrorMessage(
-            error instanceof Error
-              ? error.message
-              : 'Impossible de charger cette salle.',
+            error instanceof Error ? error.message : 'Impossible de charger cette salle.',
           )
         }
       } finally {
@@ -82,7 +68,7 @@ function RoomPage() {
 
     loadRoom()
 
-    intervalId = window.setInterval(loadRoom, 5000)
+    const intervalId = window.setInterval(loadRoom, 5000)
 
     return () => {
       cancelled = true
@@ -113,9 +99,7 @@ function RoomPage() {
       navigate('/preferences')
     } catch (error) {
       setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible de démarrer la sélection.',
+        error instanceof Error ? error.message : 'Impossible de démarrer la sélection.',
       )
     } finally {
       setStarting(false)
@@ -138,10 +122,7 @@ function RoomPage() {
         <section className="room-container">
           <h1>Impossible d'accéder à cette salle</h1>
           <p>{errorMessage}</p>
-          <button
-            className="primary-button"
-            onClick={() => navigate('/')}
-          >
+          <button className="primary-button" onClick={() => navigate('/')}>
             Retour à l'accueil
           </button>
         </section>
@@ -154,10 +135,7 @@ function RoomPage() {
   return (
     <main className="room-page">
       <header className="navbar">
-        <button
-          className="logo logo-button"
-          onClick={() => navigate('/')}
-        >
+        <button className="logo logo-button" onClick={() => navigate('/')}>
           <span className="logo-icon">M</span>
           <span>MovieMatch</span>
         </button>
@@ -171,9 +149,7 @@ function RoomPage() {
 
           <h1>{room.name}</h1>
 
-          <p>
-            Invitez vos amis avec votre code et préparez votre soirée cinéma.
-          </p>
+          <p>Invitez vos amis avec votre code et préparez votre soirée cinéma.</p>
         </div>
 
         <div className="room-grid">
@@ -183,10 +159,7 @@ function RoomPage() {
             <div className="room-code-row">
               <strong>{room.code}</strong>
 
-              <button
-                className="secondary-button"
-                onClick={copyRoomCode}
-              >
+              <button className="secondary-button" onClick={copyRoomCode}>
                 Copier le code
               </button>
             </div>
@@ -200,7 +173,9 @@ function RoomPage() {
             <div className="member-list">
               {room.members.map((member, index) => (
                 <div className="member" key={member.id}>
-                  <span className={`avatar avatar-${['purple', 'pink', 'blue', 'green'][index % 4]}`}>
+                  <span
+                    className={`avatar avatar-${['purple', 'pink', 'blue', 'green'][index % 4]}`}
+                  >
                     {member.name.charAt(0).toUpperCase()}
                   </span>
 
@@ -211,16 +186,10 @@ function RoomPage() {
 
                   <span
                     className={
-                      member.is_host
-                        ? 'member-status host-status'
-                        : 'member-status ready-status'
+                      member.is_host ? 'member-status host-status' : 'member-status ready-status'
                     }
                   >
-                    {member.is_host
-                      ? 'Hôte'
-                      : member.is_ready
-                        ? 'Prêt'
-                        : 'En attente'}
+                    {member.is_host ? 'Hôte' : member.is_ready ? 'Prêt' : 'En attente'}
                   </span>
                 </div>
               ))}
@@ -231,8 +200,8 @@ function RoomPage() {
             <h2>Tout le monde est là ?</h2>
 
             <p>
-              Chaque membre pourra sélectionner ses genres préférés
-              avant le calcul des recommandations.
+              Chaque membre pourra sélectionner ses genres préférés avant le calcul des
+              recommandations.
             </p>
 
             <div className="room-details">
@@ -254,15 +223,11 @@ function RoomPage() {
                     : 'Commencer la sélection'}
               </button>
             ) : (
-              <p className="analysis-status">
-                En attente du démarrage par l'hôte…
-              </p>
+              <p className="analysis-status">En attente du démarrage par l'hôte…</p>
             )}
 
             <small>
-              {isHost
-                ? 'Seul l’hôte peut démarrer'
-                : 'L’hôte contrôle le démarrage de la salle'}
+              {isHost ? 'Seul l’hôte peut démarrer' : 'L’hôte contrôle le démarrage de la salle'}
             </small>
           </section>
         </div>
@@ -274,8 +239,8 @@ function RoomPage() {
         )}
 
         <p className="privacy-message">
-          La salle est temporaire. Les préférences de cette session
-          ne sont pas conservées après sa suppression.
+          La salle est temporaire. Les préférences de cette session ne sont pas conservées après sa
+          suppression.
         </p>
       </section>
     </main>

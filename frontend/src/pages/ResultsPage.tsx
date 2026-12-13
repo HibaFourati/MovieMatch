@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 
@@ -29,16 +28,12 @@ function readSavedData<T>(key: string): T | null {
 function ResultsPage() {
   const navigate = useNavigate()
 
-  const [response] = useState<GroupRecommendationResponse | null>(
-    () => readSavedData<GroupRecommendationResponse>(
-      'movieMatchRecommendations',
-    ),
+  const [response] = useState<GroupRecommendationResponse | null>(() =>
+    readSavedData<GroupRecommendationResponse>('movieMatchRecommendations'),
   )
 
-  const [session] = useState<StoredRoomSession | null>(
-    () => readSavedData<StoredRoomSession>(
-      'movieMatchRoomSession',
-    ),
+  const [session] = useState<StoredRoomSession | null>(() =>
+    readSavedData<StoredRoomSession>('movieMatchRoomSession'),
   )
 
   const [voteStatus, setVoteStatus] = useState<RoomVoteStatus | null>(null)
@@ -56,29 +51,21 @@ function ResultsPage() {
 
     const refreshVotes = async () => {
       try {
-        const status = await getRoomVoteStatus(
-          session.roomCode,
-          session.memberToken,
-        )
+        const status = await getRoomVoteStatus(session.roomCode, session.memberToken)
 
         if (cancelled) return
 
         setVoteStatus(status)
 
         if (status.result) {
-          sessionStorage.setItem(
-            'movieMatchFinalResult',
-            JSON.stringify(status.result),
-          )
+          sessionStorage.setItem('movieMatchFinalResult', JSON.stringify(status.result))
           navigate('/final-choice')
           return
         }
       } catch (error) {
         if (!cancelled) {
           setErrorMessage(
-            error instanceof Error
-              ? error.message
-              : 'Impossible de récupérer les votes.',
+            error instanceof Error ? error.message : 'Impossible de récupérer les votes.',
           )
         }
       }
@@ -102,31 +89,18 @@ function ResultsPage() {
     setErrorMessage('')
 
     try {
-      const status = await submitRoomVote(
-        session.roomCode,
-        session.memberToken,
-        movie.movieId,
-      )
+      const status = await submitRoomVote(session.roomCode, session.memberToken, movie.movieId)
 
       setVoteStatus(status)
       setMyVoteMovieId(movie.movieId)
 
       if (status.result) {
-        sessionStorage.setItem(
-          'movieMatchFinalResult',
-          JSON.stringify(status.result),
-        )
+        sessionStorage.setItem('movieMatchFinalResult', JSON.stringify(status.result))
         navigate('/final-choice')
         return
       }
-
-
     } catch (error) {
-      setErrorMessage(
-        error instanceof Error
-          ? error.message
-          : 'Impossible d’enregistrer ton vote.',
-      )
+      setErrorMessage(error instanceof Error ? error.message : 'Impossible d’enregistrer ton vote.')
     } finally {
       setSubmittingMovieId(null)
     }
@@ -136,10 +110,7 @@ function ResultsPage() {
     return (
       <main className="results-page">
         <header className="navbar">
-          <button
-            className="logo logo-button"
-            onClick={() => navigate('/')}
-          >
+          <button className="logo logo-button" onClick={() => navigate('/')}>
             <span className="logo-icon">M</span>
             <span>MovieMatch</span>
           </button>
@@ -147,14 +118,8 @@ function ResultsPage() {
 
         <section className="results-container">
           <h1>Résultats indisponibles</h1>
-          <p>
-            Les recommandations ou la session sont introuvables.
-            Rejoins à nouveau ta room.
-          </p>
-          <button
-            className="primary-button"
-            onClick={() => navigate('/')}
-          >
+          <p>Les recommandations ou la session sont introuvables. Rejoins à nouveau ta room.</p>
+          <button className="primary-button" onClick={() => navigate('/')}>
             Retour à l'accueil
           </button>
         </section>
@@ -165,10 +130,7 @@ function ResultsPage() {
   return (
     <main className="results-page">
       <header className="navbar">
-        <button
-          className="logo logo-button"
-          onClick={() => navigate('/')}
-        >
+        <button className="logo logo-button" onClick={() => navigate('/')}>
           <span className="logo-icon">M</span>
           <span>MovieMatch</span>
         </button>
@@ -182,10 +144,7 @@ function ResultsPage() {
 
           <h1>Vos meilleurs matchs</h1>
 
-          <p>
-            Choisissez chacun le film que vous préférez parmi
-            les recommandations du groupe.
-          </p>
+          <p>Choisissez chacun le film que vous préférez parmi les recommandations du groupe.</p>
         </div>
 
         <div className="results-layout">
@@ -197,9 +156,7 @@ function ResultsPage() {
 
               return (
                 <article
-                  className={`recommendation-card ${
-                    index === 0 ? 'best-recommendation' : ''
-                  }`}
+                  className={`recommendation-card ${index === 0 ? 'best-recommendation' : ''}`}
                   key={movie.movieId}
                 >
                   <div
@@ -227,21 +184,15 @@ function ResultsPage() {
                   </div>
 
                   <div className="recommendation-content">
-                    <h2>
-                      {index === 0
-                        ? 'Meilleur classement'
-                        : 'Autre recommandation'}
-                    </h2>
+                    <h2>{index === 0 ? 'Meilleur classement' : 'Autre recommandation'}</h2>
 
                     <p>
-                      Note moyenne : {movie.rating_mean.toFixed(1)}/5
-                      sur {movie.rating_count} évaluations.
+                      Note moyenne : {movie.rating_mean.toFixed(1)}/5 sur {movie.rating_count}{' '}
+                      évaluations.
                     </p>
 
                     {movie.overview?.trim() && (
-                      <p className="recommendation-overview">
-                        {movie.overview}
-                      </p>
+                      <p className="recommendation-overview">{movie.overview}</p>
                     )}
 
                     {movie.member_explanations && (
@@ -249,24 +200,17 @@ function ResultsPage() {
                         <h3>Pourquoi ce film pour chacun ?</h3>
 
                         {response.members.map((memberName) => {
-                          const explanation =
-                            movie.member_explanations?.[memberName]
-                          const score =
-                            movie[`preference_${memberName}`]
+                          const explanation = movie.member_explanations?.[memberName]
+                          const score = movie[`preference_${memberName}`]
 
                           if (!explanation) return null
 
                           return (
-                            <div
-                              className="member-explanation"
-                              key={memberName}
-                            >
+                            <div className="member-explanation" key={memberName}>
                               <strong>{memberName}</strong>
 
                               {typeof score === 'number' && (
-                                <span>
-                                  Compatibilite : {score}/100
-                                </span>
+                                <span>Compatibilite : {score}/100</span>
                               )}
 
                               <p>{explanation.explanation}</p>
@@ -277,15 +221,8 @@ function ResultsPage() {
                     )}
 
                     <button
-                      className={
-                        hasVotedForMovie
-                          ? 'primary-button'
-                          : 'secondary-button'
-                      }
-                      disabled={
-                        submittingMovieId !== null ||
-                        voteStatus?.all_voted === true
-                      }
+                      className={hasVotedForMovie ? 'primary-button' : 'secondary-button'}
+                      disabled={submittingMovieId !== null || voteStatus?.all_voted === true}
                       onClick={() => handleVote(movie)}
                     >
                       {submittingMovieId === movie.movieId
@@ -297,8 +234,6 @@ function ResultsPage() {
                             : 'Voter pour ce film'}
                     </button>
                   </div>
-
-                  
                 </article>
               )
             })}
@@ -308,17 +243,15 @@ function ResultsPage() {
             <h2>Vote du groupe</h2>
 
             <p>
-              Chaque participant choisit son film préféré.
-              Le film ayant le plus de voix sera sélectionné.
+              Chaque participant choisit son film préféré. Le film ayant le plus de voix sera
+              sélectionné.
             </p>
 
             <div className="card-separator" />
 
             <h3>
               Avancement : {voteStatus?.votes_received ?? 0}/
-              {voteStatus?.member_count ?? session
-                ? voteStatus?.member_count
-                : 0} votes
+              {(voteStatus?.member_count ?? session) ? voteStatus?.member_count : 0} votes
             </h3>
 
             <div className="member-score-list">
@@ -326,9 +259,7 @@ function ResultsPage() {
                 <div className="member-score" key={member.id}>
                   <div className="member-score-heading">
                     <span>{member.name}</span>
-                    <strong>
-                      {member.has_voted ? 'A voté' : 'En attente'}
-                    </strong>
+                    <strong>{member.has_voted ? 'A voté' : 'En attente'}</strong>
                   </div>
                 </div>
               ))}
@@ -336,15 +267,13 @@ function ResultsPage() {
 
             {voteStatus?.all_voted && (
               <p className="analysis-status">
-                Tous les votes sont enregistrés. Le résultat final
-                est prêt !
+                Tous les votes sont enregistrés. Le résultat final est prêt !
               </p>
             )}
 
             {myVoteMovieId !== null && !voteStatus?.all_voted && (
               <p className="analysis-status">
-                Ton vote est enregistré. Tu peux encore le modifier
-                avant la fin du vote.
+                Ton vote est enregistré. Tu peux encore le modifier avant la fin du vote.
               </p>
             )}
           </aside>
