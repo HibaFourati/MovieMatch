@@ -4,6 +4,11 @@ export type MemberPreferences = {
   preferred_genres: string[]
 }
 
+export type MemberExplanation = {
+  matching_genres: string[]
+  explanation: string
+}
+
 export type MovieRecommendation = {
   movieId: number
   title: string
@@ -14,7 +19,8 @@ export type MovieRecommendation = {
   tmdbId?: number | null
   overview?: string | null
   poster_path?: string | null
-  [key: string]: string | number | null | undefined
+  member_explanations?: Record<string, MemberExplanation>
+  [key: string]: string | number | null | undefined | Record<string, MemberExplanation>
 }
 
 export type GroupRecommendationResponse = {

@@ -12,6 +12,25 @@ class GroupMovieRecommender:
     def __init__(self, recommender: MovieRecommender) -> None:
         self.recommender = recommender
 
+
+    def explain_movie(
+        self,
+        movie_genres: str,
+        preferred_genres: list[str],
+    ) -> dict:
+        film_genres = set(movie_genres.split("|"))
+        member_genres = set(preferred_genres)
+        matching_genres = sorted(film_genres & member_genres)
+
+        return {
+            "matching_genres": matching_genres,
+            "explanation": (
+                f"Genres correspondants : {', '.join(matching_genres)}."
+                if matching_genres
+                else "Aucun genre prefere ne correspond directement a ce film."
+            ),
+        }
+
     def recommend(
         self,
         members: dict[str, list[str]],
@@ -141,6 +160,16 @@ class GroupMovieRecommender:
 
 
 
+
+        # Generate explanations for each recommended movie and member
+        results["member_explanations"] = [
+            {
+                member_name: self.explain_movie(genres, preferred_genres)
+                for member_name, preferred_genres in members.items()
+            }
+            for genres in results["genres"]
+        ]
+
         metadata_columns = [
             column
             for column in ("tmdbId", "overview", "poster_path")
@@ -156,6 +185,7 @@ class GroupMovieRecommender:
             "group_match_percentage",
             *member_columns,
             *metadata_columns,
+            "member_explanations",
         ]
 
         return results[selected_columns].reset_index(drop=True)

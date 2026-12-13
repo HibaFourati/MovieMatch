@@ -1419,3 +1419,46 @@ button {
   font-size: 14px;
   line-height: 1.7;
 }
+
+
+/* Explainable recommendations */
+
+.movie-explanations {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  border-radius: 12px;
+  background: rgba(139, 92, 246, 0.06);
+}
+
+.movie-explanations h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.member-explanation {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.member-explanation:last-child {
+  border-bottom: none;
+}
+
+.member-explanation strong {
+  display: block;
+  font-size: 14px;
+}
+
+.member-explanation span {
+  display: block;
+  color: #a78bfa;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.member-explanation p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 5px 0 0;
+}

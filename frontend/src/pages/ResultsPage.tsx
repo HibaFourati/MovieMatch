@@ -244,6 +244,38 @@ function ResultsPage() {
                       </p>
                     )}
 
+                    {movie.member_explanations && (
+                      <div className="movie-explanations">
+                        <h3>Pourquoi ce film pour chacun ?</h3>
+
+                        {response.members.map((memberName) => {
+                          const explanation =
+                            movie.member_explanations?.[memberName]
+                          const score =
+                            movie[`preference_${memberName}`]
+
+                          if (!explanation) return null
+
+                          return (
+                            <div
+                              className="member-explanation"
+                              key={memberName}
+                            >
+                              <strong>{memberName}</strong>
+
+                              {typeof score === 'number' && (
+                                <span>
+                                  Compatibilite : {score}/100
+                                </span>
+                              )}
+
+                              <p>{explanation.explanation}</p>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+
                     <button
                       className={
                         hasVotedForMovie

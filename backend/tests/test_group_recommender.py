@@ -124,3 +124,27 @@ def test_invalid_numeric_parameters_are_rejected(
 ):
     with pytest.raises(ValueError):
         group_recommender.recommend(valid_members, **kwargs)
+
+
+def test_explanation_with_matching_genres():
+    recommender = GroupMovieRecommender(None)
+
+    result = recommender.explain_movie(
+        "Action|Comedy",
+        ["Action", "Horror"],
+    )
+
+    assert result["matching_genres"] == ["Action"]
+    assert "Action" in result["explanation"]
+
+
+def test_explanation_without_matching_genres():
+    recommender = GroupMovieRecommender(None)
+
+    result = recommender.explain_movie(
+        "Action|Comedy",
+        ["Horror"],
+    )
+
+    assert result["matching_genres"] == []
+    assert result["explanation"]
