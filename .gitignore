@@ -227,3 +227,14 @@ __marimo__/
 __pycache__/
 *.py[cod]
 .pytest_cache/
+# Données externes volumineuses
+/data/external/
+
+# Environnement virtuel du microservice IA
+/ai_service/.venv/
+
+# Fichiers locaux Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan

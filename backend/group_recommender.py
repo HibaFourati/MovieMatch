@@ -20,6 +20,18 @@ class GroupMovieRecommender:
     ) -> pd.DataFrame:
         """Recommande les meilleurs compromis pour un groupe."""
 
+        # Vérifier le nombre de recommandations demandé
+        if type(number_of_results) is not int or number_of_results <= 0:
+            raise ValueError(
+                "Le nombre de recommandations doit être un entier positif."
+            )
+
+        # Vérifier le nombre minimal d'évaluations
+        if type(minimum_ratings) is not int or minimum_ratings < 0:
+            raise ValueError(
+                "Le nombre minimum d'évaluations doit être un entier positif ou nul."
+            )
+
         if len(members) < 2:
             raise ValueError(
                 "Une recommandation de groupe nécessite au moins deux membres."
@@ -33,9 +45,14 @@ class GroupMovieRecommender:
         member_columns: list[str] = []
 
         for member_name, preferred_genres in members.items():
-            if not preferred_genres:
+            if not isinstance(preferred_genres, list) or not preferred_genres:
                 raise ValueError(
-                    f"{member_name} doit sélectionner au moins un genre."
+                    f"{member_name} doit fournir une liste de genres non vide."
+                )
+
+            if not all(isinstance(genre, str) for genre in preferred_genres):
+                raise ValueError(
+                    f"Les genres de {member_name} doivent être des chaînes de caractères."
                 )
 
             unknown_genres = (
@@ -119,6 +136,17 @@ class GroupMovieRecommender:
                 results[column_name] * 100
             ).round(1)
 
+
+
+
+
+
+        metadata_columns = [
+            column
+            for column in ("tmdbId", "overview", "poster_path")
+            if column in results.columns
+        ]
+
         selected_columns = [
             "movieId",
             "title",
@@ -127,6 +155,7 @@ class GroupMovieRecommender:
             "rating_count",
             "group_match_percentage",
             *member_columns,
+            *metadata_columns,
         ]
 
         return results[selected_columns].reset_index(drop=True)
